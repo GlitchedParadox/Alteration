@@ -10,6 +10,12 @@ extends Node3D
 @onready var cam_transition: Camera3D = $cam_transition
 
 var selected_camera: Camera3D
+<<<<<<< HEAD
+=======
+var base_pos: Vector3
+
+@onready var arm_mesh: MeshInstance3D = $cam_transition/arm_hephaestus/Skeleton3D/Cube
+>>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
 
 var TransitionTween: Tween
 var TransitionZoomTween: Tween
