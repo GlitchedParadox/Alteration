@@ -5,13 +5,32 @@
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_txtq1"]
 data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
 
+[sub_resource type="BoxMesh" id="BoxMesh_j8qoe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejkht"]
+albedo_color = Color(0.8425232, 0.16436875, 0.44606322, 1)
+
 [node name="Level1-plat" type="Node3D" unique_id=2083457920]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1527648562]
-transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 9.556088, 0, 0)
 mesh = SubResource("BoxMesh_kdnxs")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1088248917]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=913159103]
 shape = SubResource("ConcavePolygonShape3D_txtq1")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1156604094]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, -8.597508, 0, 0)
+mesh = SubResource("BoxMesh_kdnxs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=1065781293]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1979848977]
+shape = SubResource("ConcavePolygonShape3D_txtq1")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1952376469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.183027, 0.96148205, 2.7963629)
+mesh = SubResource("BoxMesh_j8qoe")
+surface_material_override/0 = SubResource("StandardMaterial3D_ejkht")

@@ -17,20 +17,24 @@ var TransitionOffsetTween: Tween
 
 func _ready() -> void:
 	selected_camera = cam_hephaestus
-	#cam_transition.global_transform = selected_camera.global_transform
-	#cam_transition.fov = selected_camera.fov
 	cam_hephaestus.make_current()
 	
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("changing_pov"):
 		if selected_camera == cam_hephaestus:
-			_change_camera(cam_yuki)
-		else:
-			_change_camera(selected_camera)
+			cam_yuki.make_current()
+			hephaestus.playing_hephaestus = false
+			yuki.playing_yuki = true
+			selected_camera = cam_yuki
+			
+		elif selected_camera == cam_yuki:
+			cam_hephaestus.make_current()
+			hephaestus.playing_hephaestus = true
+			yuki.playing_yuki = false
+			selected_camera = cam_hephaestus
 
 
-func _change_camera(from: Camera3D, to:Camera3D, duration: float = 1.0) ->void:
-	pass
+
 	
 	
 	

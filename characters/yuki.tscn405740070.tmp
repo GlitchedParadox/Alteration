@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ckj7m85ax8duv"]
+
+[ext_resource type="Script" uid="uid://clt1qkb670gd6" path="res://characters/character scripts/yuki.gd" id="1_2vdsk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4xc1q"]
+albedo_color = Color(0, 0.71418256, 0.9573441, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2vdsk"]
+material = SubResource("StandardMaterial3D_4xc1q")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lf7ev"]
+
+[node name="yuki" type="CharacterBody3D" unique_id=2019371739]
+script = ExtResource("1_2vdsk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1270325147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_2vdsk")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1158708991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lf7ev")
+
+[node name="Head" type="Node3D" parent="." unique_id=1391118839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+metadata/_tc_uuid = "4354119308839123417"
+
+[node name="cam_yuki" type="Camera3D" parent="Head" unique_id=1643373241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20000005, 0)
