@@ -27,6 +27,7 @@ func _ready() -> void:
 	selected_camera = cam_hephaestus
 	cam_hephaestus.make_current()
 	hephaestus.playing_hephaestus = true
+	
 	if Global.is_playing:
 		music.play()
 	

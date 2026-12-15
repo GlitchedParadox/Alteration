@@ -58,17 +58,20 @@ func _ready() -> void:
 		look_rotation.x = head.rotation.x
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	
 	if Global.is_playing:
 		# Mouse capturing
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			capture_mouse()
 		if Input.is_key_pressed(KEY_ESCAPE):
 			release_mouse()
+			
 	
 	# Look around
 	if mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
+		#print("Mouse moving: ", mouse_captured)
 	
 	# Toggle freefly mode
 	if can_freefly and Input.is_action_just_pressed(input_freefly):
@@ -135,6 +138,7 @@ func rotate_look(rot_input : Vector2):
 		rotate_y(look_rotation.y)
 		head.transform.basis = Basis()
 		head.rotate_x(look_rotation.x)
+		#print("Hephaestus rotate_look called")
 
 
 func enable_freefly():

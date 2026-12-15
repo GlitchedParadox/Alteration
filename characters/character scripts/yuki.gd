@@ -56,7 +56,7 @@ func _ready() -> void:
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if Global.is_playing:
 		# Mouse capturing
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
