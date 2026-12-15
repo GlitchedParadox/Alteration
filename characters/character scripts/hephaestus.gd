@@ -50,6 +50,9 @@ var freeflying : bool = false
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
 
+@onready var menu: Node3D = $"../../menu"
+
+
 
 func _ready() -> void:
 	if playing_hephaestus:
@@ -57,6 +60,9 @@ func _ready() -> void:
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
 
+func show_menu() -> void:
+	menu.show()
+	pass
 
 func _input(event: InputEvent) -> void:
 	
@@ -66,6 +72,8 @@ func _input(event: InputEvent) -> void:
 			capture_mouse()
 		if Input.is_key_pressed(KEY_ESCAPE):
 			release_mouse()
+			show_menu()
+			
 			
 	
 	# Look around

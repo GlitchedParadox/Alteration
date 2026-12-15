@@ -537,7 +537,7 @@ environment = SubResource("Environment_gwceb")
 transform = Transform3D(-0.8660253, -0.43301272, 0.25000003, 0.180316, 0.19588012, 0.9639072, -0.46635422, 0.879847, -0.091558024, 0, 6.4103565, 0)
 shadow_enabled = true
 
-[node name="Node3D" parent="." unique_id=2083457920 instance=ExtResource("1_bt44k")]
+[node name="platform" parent="." unique_id=2083457920 instance=ExtResource("1_bt44k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5578723, 0)
 
 [node name="Hephaestus" parent="." unique_id=1861520168 instance=ExtResource("2_kx6l7")]

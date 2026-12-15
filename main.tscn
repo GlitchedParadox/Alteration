@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://blt4afmr0biex"]
 
 [ext_resource type="PackedScene" uid="uid://b5i7juskhcr0d" path="res://levels/level_1.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://1q3s3165ltkv" path="res://menu.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://c0mcvgeg4hoag" path="res://main_menu.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node3D" unique_id=739211192]
 
 [node name="Level 1" parent="." unique_id=927208030 instance=ExtResource("1_ig7tw")]
 
-[node name="menu" parent="." unique_id=257863179 instance=ExtResource("3_h2yge")]
+[node name="menu" parent="." unique_id=1623411085 instance=ExtResource("3_1bvp3")]
+
+[node name="main_menu" parent="." unique_id=257863179 instance=ExtResource("3_h2yge")]

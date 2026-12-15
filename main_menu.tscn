@@ -2,69 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b4q5hyfjwdq8p" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="PackedScene" uid="uid://bfan6h4dmvgv4" path="res://fade_transition.tscn" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://c0dnqagbi8rt4" path="res://Assets/play.png" id="2_glbon"]
+[ext_resource type="Texture2D" uid="uid://dkgyqwng5f8o0" path="res://Assets/option.png" id="2_jix8l"]
+[ext_resource type="Texture2D" uid="uid://cisy2gfway216" path="res://Assets/title.png" id="2_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://ck6dy2s51ypu8" path="res://Assets/exit.png" id="3_glbon"]
 
-[sub_resource type="Animation" id="Animation_h2yge"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(9.095782, 11.254344, 17.025755)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.51923543, 0.5235992, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_1bvp3"]
-resource_name = "cam_menu"
-length = 10.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 5, 10),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(9.095782, 11.254344, 17.025755), Vector3(-13.99629, 7.1956577, 11.152364), Vector3(-12.053381, 7.595686, -12.840633)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = false
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 5, 10),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.51923543, 0.5235992, 0), Vector3(-0.5069418, -0.90757114, 0), Vector3(-0.5148731, -2.583088, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_rhts7"]
-_data = {
-&"RESET": SubResource("Animation_h2yge"),
-&"cam_menu": SubResource("Animation_1bvp3")
-}
-
-[node name="menu" type="Node3D" unique_id=257863179]
+[node name="main_menu" type="Node3D" unique_id=257863179]
 script = ExtResource("1_06t4h")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1064506110]
@@ -83,42 +26,49 @@ render_target_update_mode = 4
 [node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1239602775]
 transform = Transform3D(0.8660252, -0.2481084, 0.43409967, 0, 0.86819875, 0.49621645, -0.50000036, -0.42973596, 0.751882, 9.095782, 11.254344, 17.025755)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1469185850]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -132.0
-offset_top = -51.0
-offset_right = 132.0
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1442684938]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(29.72, 16.96)
 
-[node name="play" type="Button" parent="VBoxContainer" unique_id=422085017]
-layout_mode = 2
-text = "play"
+[node name="title" type="TextureButton" parent="." unique_id=208026888]
+offset_left = -38.0
+offset_top = -58.0
+offset_right = 1114.0
+offset_bottom = 590.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+texture_normal = ExtResource("2_nlkkf")
 
-[node name="options" type="Button" parent="VBoxContainer" unique_id=773941707]
-layout_mode = 2
-text = "options"
+[node name="play" type="TextureButton" parent="." unique_id=1877233631]
+offset_left = 635.0
+offset_top = 287.0
+offset_right = 1129.0
+offset_bottom = 637.0
+texture_normal = ExtResource("2_glbon")
 
-[node name="quit" type="Button" parent="VBoxContainer" unique_id=975126622]
-layout_mode = 2
-text = "quit"
+[node name="options" type="TextureButton" parent="." unique_id=1162050093]
+offset_left = 207.0
+offset_top = 293.0
+offset_right = 483.0
+offset_bottom = 483.0
+texture_normal = ExtResource("2_jix8l")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=731826126]
-root_node = NodePath("../VBoxContainer")
-libraries/ = SubResource("AnimationLibrary_rhts7")
-autoplay = &"cam_menu"
+[node name="quit" type="TextureButton" parent="." unique_id=1108084143]
+offset_left = 72.0
+offset_top = 480.0
+offset_right = 488.0
+offset_bottom = 696.0
+offset_transform_enabled = true
+texture_normal = ExtResource("3_glbon")
 
 [node name="fade_transition" parent="." unique_id=2098714398 instance=ExtResource("2_7vrkn")]
 visible = false
 
 [node name="Fade_Timer" type="Timer" parent="fade_transition" unique_id=1066600801]
 
-[connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="VBoxContainer/options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
 [connection signal="timeout" from="fade_transition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

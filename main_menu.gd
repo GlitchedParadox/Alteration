@@ -7,6 +7,7 @@ var is_playing: bool = false
 
 
 
+
 func _on_play_pressed() -> void:
 	button_type = "play"
 	Global.is_playing = true
