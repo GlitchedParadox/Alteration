@@ -6,15 +6,8 @@ extends Node3D
 var Hephaestus_entered: bool = false
 var yuki_entered: bool = false
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-
-	pass # Replace with function body.
-
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	win()
 	pass
 
@@ -37,7 +30,7 @@ func _on_blue_pressure_plate_body_entered(body: Node3D) -> void:
 	animation_player.play("red_bridge_down")
 
 
-func _on_blue_pressure_plate_body_exited(body: Node3D) -> void:
+func _on_blue_pressure_plate_body_exited(_body: Node3D) -> void:
 	animation_player.play("red_bridge_up")
 	pass # Replace with function body.
 
@@ -49,7 +42,7 @@ func _on_red_pressure_plate_body_entered(body: Node3D) -> void:
 	pass # Replace with function body.
 
 
-func _on_red_pressure_plate_body_exited(body: Node3D) -> void:
+func _on_red_pressure_plate_body_exited(_body: Node3D) -> void:
 	animation_player.play("blue_bridge_up")
 
 
@@ -59,7 +52,7 @@ func _on_red_door_body_entered(body: Node3D) -> void:
 		print("Hephaetus_entered!!")
 
 
-func _on_red_door_body_exited(body: Node3D) -> void:
+func _on_red_door_body_exited(_body: Node3D) -> void:
 	Hephaestus_entered = false
 
 
@@ -70,5 +63,5 @@ func _on_blue_door_body_entered(body: Node3D) -> void:
 		print("yuki entered!!")
 
 
-func _on_blue_door_body_exited(body: Node3D) -> void:
+func _on_blue_door_body_exited(_body: Node3D) -> void:
 	yuki_entered = false

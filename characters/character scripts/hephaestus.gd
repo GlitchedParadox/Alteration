@@ -49,8 +49,8 @@ var freeflying : bool = false
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
-
-@onready var menu: Node3D = $"../../menu"
+@onready var menu: Node3D = $"../menu"
+@onready var playing_menu: Node3D = menu.get_node("%play_menu")
 
 
 
@@ -60,77 +60,79 @@ func _ready() -> void:
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
 
-func show_menu() -> void:
-	menu.show()
-	pass
 
 func _input(event: InputEvent) -> void:
 	
 	if Global.is_playing:
 		# Mouse capturing
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			capture_mouse()
-		if Input.is_key_pressed(KEY_ESCAPE):
+		if !menu.playing_menu:
+			if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+				capture_mouse()
+		if Input.is_action_just_pressed("menu"):
+			menu.playing_menu = true
+			menu.show_menu()
 			release_mouse()
-			show_menu()
+
 			
 			
 	
 	# Look around
-	if mouse_captured and event is InputEventMouseMotion:
-		rotate_look(event.relative)
-		#print("Mouse moving: ", mouse_captured)
-	
-	# Toggle freefly mode
-	if can_freefly and Input.is_action_just_pressed(input_freefly):
-		if not freeflying:
-			enable_freefly()
-		else:
-			disable_freefly()
+	if not menu.playing_menu:
+		if mouse_captured and event is InputEventMouseMotion:
+			rotate_look(event.relative)
+			#print("Mouse moving: ", mouse_captured)
+		
+		# Toggle freefly mode
+		if can_freefly and Input.is_action_just_pressed(input_freefly):
+			if not freeflying:
+				enable_freefly()
+			else:
+				disable_freefly()
 
 
 func _physics_process(delta: float) -> void:
 	if playing_hephaestus and Global.is_playing:
-		# If freeflying, handle freefly and nothing else
-		if can_freefly and freeflying:
-			var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
-			var motion := (head.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-			motion *= freefly_speed * delta
-			move_and_collide(motion)
-			return
-		
-		# Apply gravity to velocity
-		if has_gravity:
-			if not is_on_floor():
-				velocity += get_gravity() * delta
+		if !menu.playing_menu:
+			# If freeflying, handle freefly and nothing else
+			if can_freefly and freeflying:
+				var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
+				var motion := (head.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+				motion *= freefly_speed * delta
+				move_and_collide(motion)
+				return
+			
+			# Apply gravity to velocity
+			if has_gravity:
+				if not is_on_floor():
+					velocity += get_gravity() * delta
 
-		# Apply jumping
-		if can_jump:
-			if Input.is_action_just_pressed(input_jump) and is_on_floor():
-				velocity.y = jump_velocity
+			# Apply jumping
+			if can_jump:
+				if Input.is_action_just_pressed(input_jump) and is_on_floor():
+					velocity.y = jump_velocity
 
-		# Modify speed based on sprinting
-		if can_sprint and Input.is_action_pressed(input_sprint):
-				move_speed = sprint_speed
-		else:
-			move_speed = base_speed
-
-		# Apply desired movement to velocity
-		if can_move:
-			var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
-			var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-			if move_dir:
-				velocity.x = move_dir.x * move_speed
-				velocity.z = move_dir.z * move_speed
+			# Modify speed based on sprinting
+			if can_sprint and Input.is_action_pressed(input_sprint):
+					move_speed = sprint_speed
 			else:
-				velocity.x = move_toward(velocity.x, 0, move_speed)
-				velocity.z = move_toward(velocity.z, 0, move_speed)
-		else:
-			velocity.x = 0
-			velocity.y = 0
-		
-		# Use velocity to actually move
-		move_and_slide()
+				move_speed = base_speed
+
+			# Apply desired movement to velocity
+			if can_move:
+				var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
+				var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+				if move_dir:
+					velocity.x = move_dir.x * move_speed
+					velocity.z = move_dir.z * move_speed
+				else:
+					velocity.x = move_toward(velocity.x, 0, move_speed)
+					velocity.z = move_toward(velocity.z, 0, move_speed)
+			else:
+				velocity.x = 0
+				velocity.y = 0
+			
+			# Use velocity to actually move
+			move_and_slide()
 
 
 
@@ -139,14 +141,15 @@ func _physics_process(delta: float) -> void:
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
 func rotate_look(rot_input : Vector2):
 	if playing_hephaestus and Global.is_playing:
-		look_rotation.x -= rot_input.y * look_speed
-		look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
-		look_rotation.y -= rot_input.x * look_speed
-		transform.basis = Basis()
-		rotate_y(look_rotation.y)
-		head.transform.basis = Basis()
-		head.rotate_x(look_rotation.x)
-		#print("Hephaestus rotate_look called")
+		if !menu.playing_menu:
+			look_rotation.x -= rot_input.y * look_speed
+			look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
+			look_rotation.y -= rot_input.x * look_speed
+			transform.basis = Basis()
+			rotate_y(look_rotation.y)
+			head.transform.basis = Basis()
+			head.rotate_x(look_rotation.x)
+			#print("Hephaestus rotate_look called")
 
 
 func enable_freefly():

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://csrhrgivohpom" path="res://characters/hephaestus.tscn" id="2_kx6l7"]
 [ext_resource type="PackedScene" uid="uid://bfan6h4dmvgv4" path="res://fade_transition.tscn" id="2_n46q3"]
 [ext_resource type="PackedScene" path="res://characters/yuki.tscn" id="3_n46q3"]
+[ext_resource type="PackedScene" uid="uid://1q3s3165ltkv" path="res://menu.tscn" id="6_btoec"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_btoec"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -566,3 +567,5 @@ libraries/ = SubResource("AnimationLibrary_nnho7")
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1300922179]
 stream = SubResource("AudioStreamMP3_kx6l7")
 volume_db = -10.0
+
+[node name="menu" parent="." unique_id=1623411085 instance=ExtResource("6_btoec")]
