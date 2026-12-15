@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b6fs6fp42o1fj"]
+
+[ext_resource type="FontFile" uid="uid://cuva6d68i7e6y" path="res://Assets/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-Bold.ttf" id="1_5v1cx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5v1cx"]
+
+[node name="Node2D" type="Node2D" unique_id=1956593236]
+position = Vector2(3, 3)
+scale = Vector2(3.2316716, 3.2316716)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=182802151]
+transparent_bg = true
+size = Vector2i(125, 125)
+
+[node name="Control" type="Control" parent="SubViewport" unique_id=1525256151]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 43.0
+offset_bottom = 43.0
+scale = Vector2(5, 5)
+metadata/_edit_use_anchors_ = true
+
+[node name="Interact Prompt" type="Label" parent="SubViewport/Control" unique_id=475925397]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.7079038
+anchor_top = 0.7152268
+anchor_right = -0.7079048
+anchor_bottom = 0.7152268
+offset_left = 35.0
+offset_top = -27.0
+offset_right = 285.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_5v1cx")
+theme_override_font_sizes/font_size = 50
+text = "+"
+label_settings = SubResource("LabelSettings_5v1cx")
+metadata/_edit_use_anchors_ = true

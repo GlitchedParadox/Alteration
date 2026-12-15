@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c0564ll41pta5"]
+
+[ext_resource type="Texture2D" uid="uid://com0lkfwuoysj" path="res://Assets/win.png" id="1_l2arl"]
+
+[node name="Node3D" type="Node3D" unique_id=1885453091]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1761092794]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_l2arl")

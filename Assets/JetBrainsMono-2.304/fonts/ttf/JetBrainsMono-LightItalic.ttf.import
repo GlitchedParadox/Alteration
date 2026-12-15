@@ -1,0 +1,41 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://dlj2l2jbsl1gx"
+path="res://.godot/imported/JetBrainsMono-LightItalic.ttf-50e8e3c3bcce78c1f4fd2863f71a9006.fontdata"
+
+[deps]
+
+source_file="res://Assets/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-LightItalic.ttf"
+dest_files=["res://.godot/imported/JetBrainsMono-LightItalic.ttf-50e8e3c3bcce78c1f4fd2863f71a9006.fontdata"]
+
+[params]
+
+Rendering=null
+antialiasing=1
+generate_mipmaps=true
+disable_embedded_bitmaps=true
+multichannel_signed_distance_field=true
+msdf_pixel_range=8
+msdf_size=48
+allow_system_fallback=true
+force_autohinter=false
+modulate_color_glyphs=false
+hinting=3
+subpixel_positioning=4
+keep_rounding_remainders=true
+oversampling=0.0
+Fallbacks=null
+fallbacks=[]
+Compress=null
+compress=true
+preload=[{
+"chars": [],
+"glyphs": [],
+"name": "New Configuration",
+"size": Vector2i(16, 0)
+}]
+language_support={}
+script_support={}
+opentype_features={}

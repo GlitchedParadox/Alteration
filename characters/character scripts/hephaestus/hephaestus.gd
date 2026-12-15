@@ -50,22 +50,39 @@ var freeflying : bool = false
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
 
+@onready var menu: Node3D = $"../../menu"
+
+## E to Interact Script
+
+@onready var interact_ray = $Head/cam_Hephaestus/InteractRay
+@onready var interact_label = $Head/cam_Hephaestus/InteractPrompt
+
 func _ready() -> void:
 	if playing_hephaestus:
 		check_input_mappings()
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
 
-func _unhandled_input(event: InputEvent) -> void:
-	# Mouse capturing
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		capture_mouse()
-	if Input.is_key_pressed(KEY_ESCAPE):
-		release_mouse()
+func show_menu() -> void:
+	menu.show()
+	pass
+
+func _input(event: InputEvent) -> void:
+	
+	if Global.is_playing:
+		# Mouse capturing
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			capture_mouse()
+		if Input.is_key_pressed(KEY_ESCAPE):
+			release_mouse()
+			show_menu()
+			
+			
 	
 	# Look around
 	if mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
+		#print("Mouse moving: ", mouse_captured)
 	
 	# Toggle freefly mode
 	if can_freefly and Input.is_action_just_pressed(input_freefly):
@@ -74,8 +91,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			disable_freefly()
 
+
 func _physics_process(delta: float) -> void:
-	if playing_hephaestus:
+	if playing_hephaestus and Global.is_playing:
 		# If freeflying, handle freefly and nothing else
 		if can_freefly and freeflying:
 			var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
@@ -118,23 +136,27 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 
+
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
 func rotate_look(rot_input : Vector2):
-	look_rotation.x -= rot_input.y * look_speed
-	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
-	look_rotation.y -= rot_input.x * look_speed
-	transform.basis = Basis()
-	rotate_y(look_rotation.y)
-	head.transform.basis = Basis()
-	head.rotate_x(look_rotation.x)
+	if playing_hephaestus and Global.is_playing:
+		look_rotation.x -= rot_input.y * look_speed
+		look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
+		look_rotation.y -= rot_input.x * look_speed
+		transform.basis = Basis()
+		rotate_y(look_rotation.y)
+		head.transform.basis = Basis()
+		head.rotate_x(look_rotation.x)
+		#print("Hephaestus rotate_look called")
 
 
 func enable_freefly():
 	collider.disabled = true
 	freeflying = true
 	velocity = Vector3.ZERO
+
 
 func disable_freefly():
 	collider.disabled = false
@@ -175,3 +197,17 @@ func check_input_mappings():
 	if can_freefly and not InputMap.has_action(input_freefly):
 		push_error("Freefly disabled. No InputAction found for input_freefly: " + input_freefly)
 		can_freefly = false
+
+func _process(delta: float) -> void:
+	if not playing_hephaestus:
+		return
+	
+	var target = interact_ray.get_collider()
+	var can_interact = target != null and target.has_method("interact")
+	
+	# Shows "[E] Interact" inside your SubViewport HUD only when aiming at an object
+	interact_label.visible = can_interact
+	
+	# Triggers interact()
+	if can_interact and Input.is_action_just_pressed("interact"):
+		target.interact(self)

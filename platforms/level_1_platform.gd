@@ -1,0 +1,74 @@
+extends Node3D
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+#door signals
+var Hephaestus_entered: bool = false
+var yuki_entered: bool = false
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	win()
+	pass
+
+func restart() -> void:
+	get_tree().change_scene_to_file("res://levels/level_1.tscn")
+
+func win() -> void:
+	if Hephaestus_entered and yuki_entered:
+		get_tree().change_scene_to_file("res://win_screen.tscn")
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	pass
+
+
+#    ==========================================
+# ------------------ SIGNALS ----------------------
+#    ==========================================
+func _on_blue_pressure_plate_body_entered(body: Node3D) -> void:
+	if body.name == "Hephaestus":
+		restart()
+	animation_player.play("red_bridge_down")
+
+
+func _on_blue_pressure_plate_body_exited(body: Node3D) -> void:
+	animation_player.play("red_bridge_up")
+	pass # Replace with function body.
+
+
+func _on_red_pressure_plate_body_entered(body: Node3D) -> void:
+	if body.name == "yuki":
+		restart()
+	animation_player.play("blue_bridge_down")
+	pass # Replace with function body.
+
+
+func _on_red_pressure_plate_body_exited(body: Node3D) -> void:
+	animation_player.play("blue_bridge_up")
+
+
+func _on_red_door_body_entered(body: Node3D) -> void:
+	if body.name == "Hephaestus":
+		Hephaestus_entered = true
+		print("Hephaetus_entered!!")
+
+
+func _on_red_door_body_exited(body: Node3D) -> void:
+	Hephaestus_entered = false
+
+
+
+func _on_blue_door_body_entered(body: Node3D) -> void:
+	if body.name == "yuki":
+		yuki_entered = true
+		print("yuki entered!!")
+
+
+func _on_blue_door_body_exited(body: Node3D) -> void:
+	yuki_entered = false
