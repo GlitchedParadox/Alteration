@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-[gd_scene format=3 uid="uid://ckj7m85ax8duv"]
-=======
 [gd_scene format=4 uid="uid://ckj7m85ax8duv"]
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
 
 [ext_resource type="Script" uid="uid://clt1qkb670gd6" path="res://characters/character scripts/yuki.gd" id="1_2vdsk"]
 
@@ -14,8 +10,6 @@ material = SubResource("StandardMaterial3D_4xc1q")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lf7ev"]
 
-<<<<<<< HEAD
-=======
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccf7u"]
 resource_name = "Material"
 cull_mode = 2
@@ -184,16 +178,12 @@ bind/45/name = &"Bone.023.L"
 bind/45/bone = -1
 bind/45/pose = Transform3D(-0.027499106, 0.072110884, -0.99701726, -0.9951503, 0.0922587, 0.03412031, 0.09444399, 0.9931204, 0.06922414, -2.8603587, -45.16147, 0.29390514)
 
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
 [node name="yuki" type="CharacterBody3D" unique_id=2019371739]
 script = ExtResource("1_2vdsk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1270325147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-<<<<<<< HEAD
-=======
 cast_shadow = 0
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
 mesh = SubResource("CapsuleMesh_2vdsk")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=1158708991]
@@ -206,8 +196,6 @@ metadata/_tc_uuid = "4354119308839123417"
 
 [node name="cam_yuki" type="Camera3D" parent="Head" unique_id=1643373241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20000005, 0)
-<<<<<<< HEAD
-=======
 
 [node name="arm_hephaestus" type="Node3D" parent="Head/cam_yuki" unique_id=1614346400]
 transform = Transform3D(-0.022, 6.713574e-12, -1.9232895e-09, 0, 0.021999866, 7.6794335e-05, 1.923301e-09, 7.6794335e-05, -0.021999866, 0, -0.5, 0.3)
@@ -542,4 +530,3 @@ cast_shadow = 0
 mesh = SubResource("ArrayMesh_2vdsk")
 skin = SubResource("Skin_lf7ev")
 skeleton = NodePath("..")
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1

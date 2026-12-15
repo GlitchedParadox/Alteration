@@ -8,22 +8,28 @@ extends Node3D
 @onready var cam_hephaestus: Camera3D = hephaestus.get_node("Head/cam_Hephaestus")
 @onready var cam_yuki: Camera3D = yuki.get_node("Head/cam_yuki")
 @onready var cam_transition: Camera3D = $cam_transition
-
 var selected_camera: Camera3D
-<<<<<<< HEAD
-=======
-var base_pos: Vector3
 
-@onready var arm_mesh: MeshInstance3D = $cam_transition/arm_hephaestus/Skeleton3D/Cube
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
+@onready var music: AudioStreamPlayer = $music
+#@onready var menu: Node3D = $"../menu"
+
+var base_pos: Vector3
+#@onready var arm_mesh: MeshInstance3D = $cam_transition/arm_hephaestus/Skeleton3D/Cube
+
 
 var TransitionTween: Tween
 var TransitionZoomTween: Tween
 var TransitionOffsetTween: Tween
 
+
 func _ready() -> void:
+	$fade_transition/AnimationPlayer.play("fade_out")
 	selected_camera = cam_hephaestus
 	cam_hephaestus.make_current()
+	hephaestus.playing_hephaestus = true
+	if Global.is_playing:
+		music.play()
+	
 	
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("changing_pov"):
@@ -38,17 +44,3 @@ func _physics_process(_delta: float) -> void:
 			hephaestus.playing_hephaestus = true
 			yuki.playing_yuki = false
 			selected_camera = cam_hephaestus
-
-
-
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	

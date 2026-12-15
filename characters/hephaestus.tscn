@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-[gd_scene format=3 uid="uid://csrhrgivohpom"]
-=======
 [gd_scene format=4 uid="uid://csrhrgivohpom"]
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
 
 [ext_resource type="Script" uid="uid://pt7rnnfdva1o" path="res://characters/character scripts/hephaestus.gd" id="1_2qwj6"]
 
@@ -14,8 +10,6 @@ material = SubResource("StandardMaterial3D_2qwj6")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hwi3f"]
 
-<<<<<<< HEAD
-=======
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccf7u"]
 resource_name = "Material"
 cull_mode = 2
@@ -184,7 +178,6 @@ bind/45/name = &"Bone.023.L"
 bind/45/bone = -1
 bind/45/pose = Transform3D(-0.027499106, 0.072110884, -0.99701726, -0.9951503, 0.0922587, 0.03412031, 0.09444399, 0.9931204, 0.06922414, -2.8603587, -45.16147, 0.29390514)
 
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
 [node name="Hephaestus" type="CharacterBody3D" unique_id=1861520168]
 script = ExtResource("1_2qwj6")
 can_sprint = true
@@ -192,11 +185,7 @@ sprint_speed = 20.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=846891564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-<<<<<<< HEAD
-=======
-visible = false
 cast_shadow = 0
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
 mesh = SubResource("CapsuleMesh_kdnxs")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=216586067]
@@ -209,13 +198,11 @@ metadata/_tc_uuid = "4354119308839123417"
 
 [node name="cam_Hephaestus" type="Camera3D" parent="Head" unique_id=182979491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20000005, 0)
-<<<<<<< HEAD
-=======
 
-[node name="arm_hephaestus" type="Node3D" parent="Head/cam_Hephaestus" unique_id=1073388816]
-transform = Transform3D(-0.022, 6.713574e-12, -1.9232895e-09, 0, 0.021999866, 7.6794335e-05, 1.923301e-09, 7.6794335e-05, -0.021999866, 0, -0.5, 0.3)
+[node name="arm_hephaestus" type="Node3D" parent="Head" unique_id=1073388816]
+transform = Transform3D(-0.022, 6.713574e-12, -1.9232895e-09, 0, 0.021999866, 7.6794335e-05, 1.923301e-09, 7.6794335e-05, -0.021999866, 0, -0.70000005, 0.3)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Head/cam_Hephaestus/arm_hephaestus" unique_id=1428393009]
+[node name="Skeleton3D" type="Skeleton3D" parent="Head/arm_hephaestus" unique_id=1428393009]
 bones/0/name = "Bone.001.L"
 bones/0/parent = -1
 bones/0/rest = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 19.126328, 5.8705673, -1.6560583e-07)
@@ -539,10 +526,9 @@ bones/45/position = Vector3(1.0877848e-06, 1.5105505, 2.0861626e-07)
 bones/45/rotation = Quaternion(0.1453985, -0.077810206, 0.5343423, 0.8290255)
 bones/45/scale = Vector3(1.0000001, 0.99999994, 1)
 
-[node name="Cube" type="MeshInstance3D" parent="Head/cam_Hephaestus/arm_hephaestus/Skeleton3D" unique_id=889464318]
+[node name="Cube" type="MeshInstance3D" parent="Head/arm_hephaestus/Skeleton3D" unique_id=889464318]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, -6.002547e-17, 1.4210855e-14, -6.002547e-17, 1, -5.8074e-06, -9.307751, 44.253723)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2qwj6")
 skin = SubResource("Skin_png3y")
 skeleton = NodePath("..")
->>>>>>> 61a6e586c8424bc57a56c9a2f99567c54c9505c1
