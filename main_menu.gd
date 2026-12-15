@@ -4,7 +4,7 @@ var button_type = null
 var is_playing: bool = false
 
 @onready var level_1: Node3D = $"../Level 1"
-
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 
@@ -29,4 +29,24 @@ func _on_fade_timer_timeout() -> void:
 	if button_type == "play":
 		get_tree().change_scene_to_file("res://levels/level_1.tscn")
 
+	pass # Replace with function body.
+
+
+func _on_play_mouse_entered() -> void:
+	animation_player.play("play_hovered")
+	pass # Replace with function body.
+
+
+func _on_play_mouse_exited() -> void:
+	animation_player.play("play_not_hovered")
+	pass # Replace with function body.
+
+
+func _on_quit_mouse_entered() -> void:
+	animation_player.play("exit_hovered")
+	pass # Replace with function body.
+
+
+func _on_quit_mouse_exited() -> void:
+	animation_player.play("exit_not_hovered")
 	pass # Replace with function body.
