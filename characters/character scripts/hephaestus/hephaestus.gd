@@ -57,6 +57,14 @@ var freeflying : bool = false
 @onready var interact_ray = $Head/cam_Hephaestus/InteractRay
 @onready var interact_label = $Head/cam_Hephaestus/InteractPrompt
 
+@onready var animationplayer = $Head/cam_Hephaestus/Fireguy/AnimationPlayer
+
+## FIREBALL SCRIPT
+const FIREBALL_SCENE = preload("res://Assets/AbilityAssets/fireball.tscn")
+
+
+
+
 func _ready() -> void:
 	if playing_hephaestus:
 		check_input_mappings()
@@ -198,6 +206,8 @@ func check_input_mappings():
 		push_error("Freefly disabled. No InputAction found for input_freefly: " + input_freefly)
 		can_freefly = false
 
+var holdingfire = false
+
 func _process(delta: float) -> void:
 	if not playing_hephaestus:
 		return
@@ -211,3 +221,6 @@ func _process(delta: float) -> void:
 	# Triggers interact()
 	if can_interact and Input.is_action_just_pressed("interact"):
 		target.interact(self)
+	
+	
+	

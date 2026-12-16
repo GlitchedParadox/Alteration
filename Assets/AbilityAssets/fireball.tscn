@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bnf33v2t6c85v"]
+
+[ext_resource type="Script" uid="uid://cxbjg6pr7p3jg" path="res://Assets/AbilityAssets/fireball.gd" id="1_josle"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_erq7q"]
+radius = 0.07
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_btoec"]
+lifetime_randomness = 0.35
+direction = Vector3(0, 0.5, 1)
+spread = 25.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0.3, 0)
+color = Color(0.27752772, 0.27752772, 0.27752772, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwceb"]
+transparency = 1
+shading_mode = 2
+albedo_color = Color(0.73333335, 0.18431373, 0.015686275, 0.72156864)
+emission_energy_multiplier = 0.0
+ao_light_affect = 0.15
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_3sk1a"]
+material = SubResource("StandardMaterial3D_gwceb")
+size = Vector2(0.02, 0.02)
+
+[sub_resource type="SphereMesh" id="SphereMesh_erq7q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_51g8e"]
+shading_mode = 0
+albedo_color = Color(1, 0.36078432, 0.15686275, 0.20392157)
+uv2_scale = Vector3(0.05, 0.05, 0.05)
+uv2_offset = Vector3(0, 0.05, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_51g8e"]
+radius = 0.15
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lxyv"]
+shading_mode = 0
+albedo_color = Color(0.96862745, 0.5647059, 0.21176471, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_erq7q"]
+inherit_velocity_ratio = 4.0
+spread = 180.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g801a"]
+shading_mode = 0
+albedo_color = Color(1, 0.34901962, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_josle"]
+material = SubResource("StandardMaterial3D_g801a")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Area3D" type="Area3D" unique_id=1017633137]
+script = ExtResource("1_josle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484858035]
+shape = SubResource("SphereShape3D_erq7q")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=732434389]
+light_color = Color(1, 0.4, 0, 1)
+light_energy = 16.0
+light_size = 0.01
+light_specular = 1.0
+shadow_opacity = 0.11
+omni_range = 0.2
+
+[node name="Smoketrail" type="GPUParticles3D" parent="." unique_id=2136007888]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+amount = 30
+lifetime = 0.11
+collision_base_size = 1.0
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_btoec")
+draw_pass_1 = SubResource("QuadMesh_3sk1a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=637744360]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, -0.0062745064, 0)
+mesh = SubResource("SphereMesh_erq7q")
+surface_material_override/0 = SubResource("StandardMaterial3D_51g8e")
+
+[node name="ExplosionVFX" type="Node3D" parent="." unique_id=760729385]
+visible = false
+
+[node name="BlastSphere" type="MeshInstance3D" parent="ExplosionVFX" unique_id=2072589865]
+mesh = SubResource("SphereMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_0lxyv")
+
+[node name="BlastLight" type="OmniLight3D" parent="ExplosionVFX" unique_id=1215335981]
+light_color = Color(1, 0.4, 0, 1)
+light_energy = 25.0
+light_indirect_energy = 2.0
+light_size = 0.01
+light_specular = 1.0
+shadow_opacity = 0.11
+omni_range = 0.5
+
+[node name="Sparks" type="GPUParticles3D" parent="ExplosionVFX" unique_id=119158463]
+emitting = false
+amount = 24
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_erq7q")
+draw_pass_1 = SubResource("BoxMesh_josle")
