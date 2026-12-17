@@ -13,10 +13,16 @@ var firewall_duration: float = 5.0
 var firewall_max_cd: float = 4.0
 
 # --- Live Cooldowns & States (Read by your HUD & Ability scripts!) ---
-var isactivelyusingfireball: bool = false
 var fireball_cd: float = 0.0
 var firewall_cd: float = 0.0
+#Is holding..
 var is_holding_fireball: bool = false
+var is_holding_firewall: bool = false
+#Is actively using..
+var isactivelyusingfirewall: bool = false
+var isactivelyusingfireball: bool = false
+#Postions
+var firewallcurrentplayerheight: float = 0.0
 
 # Automatically ticks down cooldowns & updates energy globally even when swapped!
 func _process(delta: float) -> void:

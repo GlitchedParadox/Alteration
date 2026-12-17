@@ -25,7 +25,7 @@ func _process(_delta: float) -> void:
 		return
 	
 	# 1. Prime FireSnap (requires off cooldown & at least 15 energy)
-	if Input.is_action_just_pressed("Ability1") and not HephaestusClipboard.is_holding_fireball and active_fireball == null:
+	if Input.is_action_just_pressed("Ability2") and not HephaestusClipboard.is_holding_fireball and active_fireball == null:
 		if HephaestusClipboard.fireball_cd <= 0.0 and HephaestusClipboard.energy >= 15.0:
 			HephaestusClipboard.is_holding_fireball = true
 			Fakefireball.visible = true
@@ -46,7 +46,7 @@ func _process(_delta: float) -> void:
 			HephaestusClipboard.isactivelyusingfireball = false
 			HephaestusClipboard.fireball_cd = 7.0
 			animator.play("RestAction", 0.25)
-		elif Input.is_action_just_released("LeftClick") or Input.is_action_just_pressed("Ability2"):
+		elif Input.is_action_just_released("LeftClick") or Input.is_action_just_pressed("Ability1"):
 			# If quick-tapped (just spawned)
 			if active_fireball.age < active_fireball.straight_time:
 				active_fireball.is_guided = false

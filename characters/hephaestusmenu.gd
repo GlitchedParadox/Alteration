@@ -16,12 +16,12 @@ func _process(delta: float) -> void:
 		EnergyBar.value = HephaestusClipboard.energy
 		HealthBar.value = HephaestusClipboard.health
 		if HephaestusClipboard.fireball_cd  <= 0.0:
-			AbilityOneCD.text = "READY!!!"
-		else:
-			AbilityOneCD.text =  "In "+ str(int(HephaestusClipboard.fireball_cd)) + "s"
-		
-		if HephaestusClipboard.firewall_cd  <= 0.0:
 			AbilityTwoCD.text = "READY!!!"
 		else:
-			AbilityTwoCD.text = "In "+ str(int(HephaestusClipboard.firewall_cd)) + "s"
+			AbilityTwoCD.text =  "In "+ str(int(HephaestusClipboard.fireball_cd)) + "s"
+		
+		if HephaestusClipboard.firewall_cd  <= 0.0:
+			AbilityOneCD.text = "READY!!!"
+		else:
+			AbilityOneCD.text = "In "+ str(int(HephaestusClipboard.firewall_cd)) + "s"
 			

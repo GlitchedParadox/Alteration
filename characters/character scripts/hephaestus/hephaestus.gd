@@ -102,6 +102,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if playing_hephaestus and Global.is_playing:
+		
 		# If freeflying, handle freefly and nothing else
 		if can_freefly and freeflying:
 			var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
