@@ -45,9 +45,8 @@ func _physics_process(delta: float) -> void:
 			look_at(global_position+new_dir,Vector3.UP)
 	# If the player quick-tapped LMB (unguided), fly straight until tap_lifetime expires
 	if distance_travelled >= 0.35:
-		print('spawnclone')	
 		var clone = duplicate()
-		clone.set_script(null)
+		clone.set_script("res://Assets/AbilityAssets/firewallclone.gd")
 		get_tree().current_scene.add_child(clone)
 		spawned_clones.append(clone)
 		clone.global_transform = global_transform

@@ -2,9 +2,8 @@ extends Node
 
 @onready var Playercharacter = get_parent()
 
-
-@onready var xposition:float
-@onready var yposition:float
+@onready var xposition:float = 0
+@onready var yposition:float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +15,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	yposition = Playercharacter.position.y
 	xposition = Playercharacter.position.x
-	HephaestusClipboard.PlrXvalue = xposition
-	HephaestusClipboard.PlrYvalue = yposition
+	YukiClipboard.PlrXvalue = xposition
+	YukiClipboard.PlrYvalue = yposition
 	return
