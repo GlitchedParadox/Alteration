@@ -1,34 +1,40 @@
 extends RigidBody3D
 
-@export var speed: float = 8.5
-@export var turn_speed: float = 9.0
-@export var straight_time: float = 0.15 # Flies dead-straight for 0.15s on spawn
-@export var tap_lifetime: float = 1.5 # How long a quick-tap straight fireball flies before exploding
+@export var forwardspeed: float = 13.5
+@export var upwardboost:float = 4.2
+@export var heavygravity: float = 1.2
 
-
-var controller_cam: Camera3D
-var is_guided: bool = true
-var age: float = 0.0
-var islaunched: bool = false
+var hasexploded: bool = false
 
 func _ready() -> void:
+	$Area3D.body_entered.connect(_onhit)
+	$Area3D.area_entered.connect(_onhit)
+	#launch foward
+	gravity_scale = heavygravity
+	get_tree().create_timer(6.0).timeout.connect(explode)
 	
-	body_entered.connect(_on_body_entered)
-
-
-func _physics_process(delta: float) -> void:
-	age += delta
-	
-
 func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group("hephaestus"):
+	if body.is_in_group("yuki"):
 		return
 	explode()
 
+func launch(cam: Camera3D) -> void:
+	linear_velocity = (-cam.global_basis.z * forwardspeed) + (Vector3.UP * upwardboost)
+	angular_velocity = Vector3(randf_range(-6.0,6.0),randf_range(-6.0,6.0),randf_range(-6.0,6.0),)
+
+func _onhit(other: Node) -> void:
+	if other.is_in_group("yuki") or other == self:
+		return
+	explode()
 
 func explode() -> void:
+	if hasexploded:
+		return
+	print("exploded")
 	# 1. Detach ExplosionVFX into the level so it survives when the fireball deletes itself
 	var vfx := $ExplosionVFX
+	hasexploded = true
+	
 	vfx.reparent(get_tree().current_scene)
 	vfx.visible = true
 	

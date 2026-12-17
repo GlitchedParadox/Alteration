@@ -20,6 +20,7 @@ func _ready() -> void:
 	pass 
 
 
+
 func _process(_delta: float) -> void:
 	if not player.playing_yuki:
 		return
@@ -56,5 +57,4 @@ func spawniceprojectile() ->void:
 	get_tree().current_scene.add_child(fb)
 	fb.global_transform = camera.global_transform
 	fb.global_position += -camera.global_basis.z * 0.8 + camera.global_basis.x * 0.25
-	fb.controller_cam = camera
-	active_ic = fb
+	fb.launch(camera)

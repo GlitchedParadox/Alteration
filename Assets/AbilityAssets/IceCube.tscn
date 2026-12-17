@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://bo2n4om62eewd"]
 
+[ext_resource type="Script" uid="uid://dx6y54qabkf57" path="res://Assets/AbilityAssets/ice_cube.gd" id="1_3want"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3sk1a"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
 [sub_resource type="Gradient" id="Gradient_3want"]
 offsets = PackedFloat32Array(0, 0.4950495, 1)
 colors = PackedColorArray(0.30658418, 0.51019365, 1, 1, 1, 1, 1, 1, 0.6856004, 0.78198695, 0.9999996, 1)
@@ -20,9 +25,6 @@ roughness_texture = SubResource("GradientTexture2D_gwceb")
 
 [sub_resource type="BoxMesh" id="BoxMesh_l53as"]
 material = SubResource("StandardMaterial3D_rnkx8")
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3sk1a"]
-points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
 
 [sub_resource type="SphereMesh" id="SphereMesh_08mmt"]
 radius = 0.15
@@ -67,16 +69,19 @@ material = SubResource("StandardMaterial3D_3want")
 size = Vector2(0.1, 0.1)
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=2102857554]
-contact_monitor = true
 max_contacts_reported = 4
+script = ExtResource("1_3want")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=52169984]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2049354679]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_3sk1a")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=706552192]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
 mesh = SubResource("BoxMesh_l53as")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2049354679]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_3sk1a")
 
 [node name="ExplosionVFX" type="Node3D" parent="." unique_id=795704164]
 visible = false
@@ -97,3 +102,7 @@ collision_base_size = 1.0
 trail_lifetime = 0.01
 process_material = SubResource("ParticleProcessMaterial_nmsli")
 draw_pass_1 = SubResource("QuadMesh_betor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=242726994]
+transform = Transform3D(0.0055555557, 0, 0, 0, 0.0055555557, 0, 0, 0, 0.0055555557, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_3sk1a")
