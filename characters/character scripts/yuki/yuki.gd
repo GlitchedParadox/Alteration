@@ -100,8 +100,10 @@ func _physics_process(delta: float) -> void:
 				velocity.y = jump_velocity
 
 		# Modify speed based on sprinting
-		if can_sprint and Input.is_action_pressed(input_sprint):
-				move_speed = sprint_speed
+		if YukiClipboard.isactivelyusingiceskating:
+			move_speed = 25
+		elif can_sprint and Input.is_action_pressed(input_sprint):
+			move_speed = sprint_speed
 		else:
 			move_speed = base_speed
 
@@ -109,12 +111,23 @@ func _physics_process(delta: float) -> void:
 		if can_move:
 			var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
 			var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-			if move_dir:
-				velocity.x = move_dir.x * move_speed
-				velocity.z = move_dir.z * move_speed
+			if YukiClipboard.isactivelyusingiceskating:
+				if move_dir:
+					velocity.x = move_toward(velocity.x, move_dir.x * move_speed, 5.0 * delta)
+					velocity.z = move_toward(velocity.z, move_dir.z * move_speed, 5.0 * delta)
+				else: #tweak 1.2 for more slide
+					velocity.x = move_toward(velocity.x, 0.0, 1.2 * delta)
+					velocity.z = move_toward(velocity.z, 0.0, 1.2 * delta)
 			else:
-				velocity.x = move_toward(velocity.x, 0, move_speed)
-				velocity.z = move_toward(velocity.z, 0, move_speed)
+				if move_dir:
+					velocity.x = move_dir.x * move_speed
+					velocity.z = move_dir.z * move_speed
+				elif Vector2(velocity.x , velocity.z).length() > base_speed + 0.2:
+					velocity.x = move_toward(velocity.x, 0.0, 10.0 * delta)
+					velocity.z = move_toward(velocity.z, 0.0, 10.0 * delta)
+				else:
+					velocity.x = move_toward(velocity.x, 0, move_speed)
+					velocity.z = move_toward(velocity.z, 0, move_speed)
 		else:
 			velocity.x = 0
 			velocity.y = 0
