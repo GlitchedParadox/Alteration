@@ -30,13 +30,12 @@ func _process(_delta: float) -> void:
 			HephaestusClipboard.is_holding_firewall = true
 			Fakefirewall.visible = true
 			animator.play("FirewallBringout", 0.2)
-			animator.play("FirewallIdle", 0.2)
 	# 2. Press & HOLD LeftClick to launch and steer
 	if HephaestusClipboard.is_holding_firewall and Input.is_action_just_pressed("LeftClick"):
 		HephaestusClipboard.is_holding_firewall = false
 		Fakefirewall.visible = false
 		animator.play("FireWallRelease", 0.1)
-		fireball()
+		firewall()
 	
 	# 3. Release LeftClick OR run out of energy -> instant explosion!
 	if is_instance_valid(active_firewall):
@@ -66,7 +65,7 @@ func _process(_delta: float) -> void:
 func _onanimation_finished(anim_name: StringName) -> void:
 	if anim_name == "FireWallRelease":		animator.play("RestAction", 0.25)
 
-func fireball() ->void:
+func firewall() ->void:
 	var fw = FirewallScene.instantiate()
 	get_tree().current_scene.add_child(fw)
 	fw.global_transform = camera.global_transform

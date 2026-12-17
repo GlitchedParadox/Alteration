@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://dlj2l2jbsl1gx" path="res://Assets/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-LightItalic.ttf" id="4_wxvwn"]
 [ext_resource type="Script" uid="uid://ceydfq4jmutat" path="res://characters/character scripts/hephaestus/FireballAbility.gd" id="6_0665m"]
 [ext_resource type="Script" uid="uid://b6dl8mygltg3d" path="res://characters/character scripts/hephaestus/FireWallAbility.gd" id="7_2voud"]
+[ext_resource type="Script" uid="uid://d0uvbx06eaitc" path="res://characters/Position.gd" id="8_v7oyo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qwj6"]
 albedo_color = Color(0.66496825, 0, 0.10029269, 1)
@@ -2967,3 +2968,6 @@ script = ExtResource("6_0665m")
 
 [node name="AbilityTwo" type="Node" parent="." unique_id=1196411758]
 script = ExtResource("7_2voud")
+
+[node name="PlayerChracterPositon" type="Node" parent="." unique_id=651956717]
+script = ExtResource("8_v7oyo")
