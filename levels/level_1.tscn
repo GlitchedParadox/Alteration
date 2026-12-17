@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bfan6h4dmvgv4" path="res://fade_transition.tscn" id="2_n46q3"]
 [ext_resource type="PackedScene" uid="uid://ckj7m85ax8duv" path="res://characters/yuki.tscn" id="3_n46q3"]
 [ext_resource type="Script" uid="uid://dvkipyaclsqhg" path="res://levels/InteractTest.gd" id="6_btoec"]
+[ext_resource type="PackedScene" uid="uid://bo2n4om62eewd" path="res://Assets/AbilityAssets/icecube.tscn" id="7_gwceb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_btoec"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -582,3 +583,5 @@ mesh = SubResource("CylinderMesh_erq7q")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1738560841]
 shape = SubResource("ConcavePolygonShape3D_btoec")
+
+[node name="RigidBody3D" parent="." unique_id=2102857554 instance=ExtResource("7_gwceb")]

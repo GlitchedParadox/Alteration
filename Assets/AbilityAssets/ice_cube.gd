@@ -1,44 +1,30 @@
-extends Area3D
+extends RigidBody3D
 
 @export var speed: float = 8.5
 @export var turn_speed: float = 9.0
 @export var straight_time: float = 0.15 # Flies dead-straight for 0.15s on spawn
 @export var tap_lifetime: float = 1.5 # How long a quick-tap straight fireball flies before exploding
 
+
 var controller_cam: Camera3D
 var is_guided: bool = true
 var age: float = 0.0
+var islaunched: bool = false
 
 func _ready() -> void:
+	
 	body_entered.connect(_on_body_entered)
-	area_entered.connect(_on_area_entered)
+
 
 func _physics_process(delta: float) -> void:
 	age += delta
 	
-	# Only start steering AFTER the initial straight-line launch window
-	if is_guided and age >= straight_time and is_instance_valid(controller_cam):
-		var target_dir := -controller_cam.global_basis.z
-		var current_dir := -global_basis.z
-		var new_dir := current_dir.lerp(target_dir, turn_speed * delta).normalized()
-		look_at(global_position + new_dir, Vector3.UP)
-	
-	# If the player quick-tapped LMB (unguided), fly straight until tap_lifetime expires
-	if not is_guided and age >= tap_lifetime:
-		explode()
-		return
-	
-	global_position += -global_basis.z * speed * delta
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("hephaestus"):
 		return
 	explode()
 
-func _on_area_entered(area: Area3D) -> void:
-	if area.is_in_group("fire_switch") and area.has_method("activate"):
-		area.activate()
-		explode()
 
 func explode() -> void:
 	# 1. Detach ExplosionVFX into the level so it survives when the fireball deletes itself
