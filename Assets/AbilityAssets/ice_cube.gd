@@ -54,13 +54,6 @@ func explode() -> void:
 	blastVFX.emitting = true
 	
 	# 4. Puzzle interactions in blast radius
-	for node in get_tree().get_nodes_in_group("meltable"):
-		if node.global_position.distance_to(global_position) <= 2.5:
-			node.queue_free()
-	
-	for key in get_tree().get_nodes_in_group("hanging_key"):
-		if key.global_position.distance_to(global_position) <= 2.5 and key.has_method("knock_down"):
-			key.knock_down()
 	
 	var froze_any: bool = false
 	for area in $Area3D.get_overlapping_areas():

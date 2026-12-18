@@ -56,6 +56,8 @@ var freeflying : bool = false
 
 func _ready() -> void:
 	if playing_yuki:
+		add_to_group("yuki")
+		add_to_group("Yuki")
 		check_input_mappings()
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x

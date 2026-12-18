@@ -22,7 +22,7 @@ albedo_texture = SubResource("GradientTexture2D_l53as")
 material = SubResource("StandardMaterial3D_btoec")
 size = Vector3(0.03, 5, 0.5)
 
-[node name="Area3D" type="Area3D" unique_id=499652195]
+[node name="FireWall" type="Area3D" unique_id=499652195]
 script = ExtResource("1_brrb3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1961656104]
