@@ -36,10 +36,8 @@ func _physics_process(delta: float) -> void:
 					if not SlyphClipboard.HasProcUpdraft:
 						animator.play("rest")
 			)
-<<<<<<< HEAD
+
 	if SlyphClipboard.HasProcUpdraft:
 		camera.fov = lerp(camera.fov, 81.0 , 14 * delta)
 	else:
 		camera.fov = lerp(camera.fov, 75.0 , 10 * delta)
-=======
->>>>>>> eded71ba34ad31334ffaa3c8928f73cf0aa65126

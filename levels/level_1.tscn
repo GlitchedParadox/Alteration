@@ -613,10 +613,7 @@ shape = SubResource("ConcavePolygonShape3D_btoec")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LavaPool/HazardArea3D" unique_id=1145238934]
 shape = SubResource("ConcavePolygonShape3D_btoec")
-
-<<<<<<< HEAD
-[connection signal="body_entered" from="LavaPool/HazardArea3D" to="LavaPool" method="_on_hazard_area_3d_body_entered"]
-=======
+    
 [node name="BurnableMAT" type="StaticBody3D" parent="." unique_id=172657038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1414614, 0, 3.5166264)
 script = ExtResource("8_l53as")
@@ -641,4 +638,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6285403, -0.21396828)
 target_position = Vector3(0, 0, -5)
 collide_with_areas = true
 script = ExtResource("9_3sk1a")
->>>>>>> eded71ba34ad31334ffaa3c8928f73cf0aa65126

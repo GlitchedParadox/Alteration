@@ -92,8 +92,67 @@ func _physics_process(_delta: float) -> void:
 func _on_hazard_area_3d_body_entered(body: Node3D) -> void:
 	if body.name == "yuki":
 		restart()
+		
+
+
+
+#SIGNALS  
+
 
 
 func restart() -> void:
 	get_tree().change_scene_to_file("res://levels/level_2.tscn")
 	pass # Replace with function body.
+
+
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+#door signals
+var Hephaestus_entered: bool = false
+var yuki_entered: bool = false
+var slyph_entered: bool = false
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	win()
+	pass
+	
+func win() -> void:
+	if Hephaestus_entered and yuki_entered and slyph_entered:
+		get_tree().change_scene_to_file("res://levels/level_3.tscn")
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	pass
+
+
+#    ==========================================
+# ------------------ SIGNALS ----------------------
+#    ==========================================
+
+func _on_red_door_2_body_entered(body: Node3D) -> void:
+	if body.name == "Hephaestus":
+		print("heph entered")
+		Hephaestus_entered = true
+func _on_red_door_2_body_exited(body: Node3D) -> void:
+	Hephaestus_entered = false
+
+
+
+func _on_blue_door_body_entered(body: Node3D) -> void:
+	if body.name == "yuki":
+		yuki_entered = true
+		print("yuki entered!!")
+func _on_blue_door_body_exited(body: Node3D) -> void:
+	yuki_entered = false
+
+
+
+
+func _on_green_door_body_entered(body: Node3D) -> void:
+	if body.name == "Slyph":
+		slyph_entered = true
+		print("slyph entered")
+		
+func _on_green_door_body_exited(body: Node3D) -> void:
+	if body.name == "slyph":
+		slyph_entered = false

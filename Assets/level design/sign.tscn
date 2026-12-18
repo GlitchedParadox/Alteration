@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bt8uenqkonphj"]
+
+[ext_resource type="Script" uid="uid://ct5spkar0sl46" path="res://Assets/level design/sign.gd" id="1_4lvrk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hwi3f"]
+size = Vector3(3, 2, 0.38897705)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_efcy8"]
+albedo_color = Color(0.72261566, 0.44781524, 0, 1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_efcy8"]
+data = PackedVector3Array(-1.5, 1, 0.1945, 1.5, 1, 0.1945, -1.5, -1, 0.1945, 1.5, 1, 0.1945, 1.5, -1, 0.1945, -1.5, -1, 0.1945, 1.5, 1, -0.1945, -1.5, 1, -0.1945, 1.5, -1, -0.1945, -1.5, 1, -0.1945, -1.5, -1, -0.1945, 1.5, -1, -0.1945, 1.5, 1, 0.1945, 1.5, 1, -0.1945, 1.5, -1, 0.1945, 1.5, 1, -0.1945, 1.5, -1, -0.1945, 1.5, -1, 0.1945, -1.5, 1, -0.1945, -1.5, 1, 0.1945, -1.5, -1, -0.1945, -1.5, 1, 0.1945, -1.5, -1, 0.1945, -1.5, -1, -0.1945, 1.5, 1, 0.1945, -1.5, 1, 0.1945, 1.5, 1, -0.1945, -1.5, 1, 0.1945, -1.5, 1, -0.1945, 1.5, 1, -0.1945, -1.5, -1, 0.1945, 1.5, -1, 0.1945, -1.5, -1, -0.1945, 1.5, -1, 0.1945, 1.5, -1, -0.1945, -1.5, -1, -0.1945)
+
+[sub_resource type="PrismMesh" id="PrismMesh_hwi3f"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_mbcot"]
+data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kdnxs"]
+
+[node name="sign" type="Node3D" unique_id=1414722661]
+script = ExtResource("1_4lvrk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=8480887]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.19999999, 0.98773146, -0.30551147)
+mesh = SubResource("BoxMesh_hwi3f")
+surface_material_override/0 = SubResource("StandardMaterial3D_efcy8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1188863190]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=534041983]
+shape = SubResource("ConcavePolygonShape3D_efcy8")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=972464346]
+transform = Transform3D(-5.271848e-08, 0.6, 0, -1.2060583, -2.6226834e-08, 0, 0, 0, 0.40499997, 1.4000001, 0.98773146, -0.30551147)
+mesh = SubResource("PrismMesh_hwi3f")
+surface_material_override/0 = SubResource("StandardMaterial3D_efcy8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=1875401544]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1176591580]
+transform = Transform3D(1, -1.7763568e-15, 0, 7.1054274e-15, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_mbcot")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1466975244]
+transform = Transform3D(0.6, 0, 0, 0, 1.08, 0, 0, 0, 0.22, 0.19999999, 0.38773143, -0.30551147)
+mesh = SubResource("BoxMesh_kdnxs")
+surface_material_override/0 = SubResource("StandardMaterial3D_efcy8")
+
+[node name="StatusLabel" type="Label3D" parent="." unique_id=1617792263]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.19999999, 1.0362731, 0)
+text = "Go there!"
+font_size = 60
+autowrap_mode = 2

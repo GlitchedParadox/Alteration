@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cu872nwbo0jfi"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_devh1"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ioqgw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4fac"]
+albedo_color = Color(0.5921569, 0.12941177, 0, 1)
+
+[node name="red_pressure_plate" type="Area3D" unique_id=555123779]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=946873045]
+shape = SubResource("ConcavePolygonShape3D_devh1")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=132640864]
+mesh = SubResource("BoxMesh_ioqgw")
+surface_material_override/0 = SubResource("StandardMaterial3D_a4fac")
