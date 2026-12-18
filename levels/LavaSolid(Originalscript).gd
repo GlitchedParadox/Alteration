@@ -64,10 +64,8 @@ func freeze_lava(hit_pos:Vector3) -> void:
 	tween.tween_callback(func():
 		is_frozen = false
 		mesh.material_override = null
-<<<<<<< HEAD
-=======
+
 		col.disabled = true
->>>>>>> eb1a747 (fixed lava not doing damage + random ice cube is gone now)
 		for body in hazard_area.get_overlapping_bodies():
 			onhazardentered(body) 
 	)

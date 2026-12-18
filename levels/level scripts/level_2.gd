@@ -5,6 +5,7 @@ extends Node3D
 @onready var yuki: CharacterBody3D = $yuki
 @onready var slyph: CharacterBody3D = $Slyph
 
+
 #Hephaestus
 @onready var cam_hephaestus: Camera3D = hephaestus.get_node("Head/cam_Hephaestus")
 @onready var HephaestusMenu: Sprite3D = hephaestus.get_node("Head/cam_Hephaestus/Menu")
@@ -36,6 +37,10 @@ var TransitionOffsetTween: Tween
 
 
 func _ready() -> void:
+	print("Hephaestus: ", hephaestus)
+	print("Yuki: ", yuki)
+	print("Slyph: ", slyph)
+	
 	$fade_transition/AnimationPlayer.play("fade_out")
 	selected_camera = cam_hephaestus
 	cam_hephaestus.make_current()

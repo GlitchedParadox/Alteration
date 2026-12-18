@@ -5,7 +5,7 @@ extends Node
 @onready var camera: Camera3D = $"../Head/cam_slyph"
 @onready var animator: AnimationPlayer = $"../Head/cam_slyph/Slyph/AnimationPlayer"
 
-@export var updraftforce : float = 2
+@export var updraftforce : float = 10
 @export var updraftbursttime:float = 0.16
 
 var updrafttimer: float= 0.0

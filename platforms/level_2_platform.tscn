@@ -1,5 +1,8 @@
 [gd_scene format=4 uid="uid://lrr05orm2olq"]
 
+[ext_resource type="PackedScene" uid="uid://cyymqki6hgr4d" path="res://Assets/level design/lava_pool.tscn" id="1_bqt4v"]
+[ext_resource type="PackedScene" uid="uid://bt8uenqkonphj" path="res://Assets/level design/sign.tscn" id="2_4h5us"]
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_iier5"]
 _surfaces = [{
 "aabb": AABB(-32.5, -0.5, -20.5, 65, 1, 41),
@@ -48,6 +51,15 @@ mesh = SubResource("ArrayMesh_4h5us")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="CSGBakedMeshInstance3D2/StaticBody3D" unique_id=1675193646]
 shape = SubResource("ConcavePolygonShape3D_qs2fs")
 
+[node name="CSGBakedMeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1560508454]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.5, 9, -4)
+mesh = SubResource("ArrayMesh_4h5us")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D3" unique_id=1836654976]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CSGBakedMeshInstance3D3/StaticBody3D" unique_id=507268255]
+shape = SubResource("ConcavePolygonShape3D_qs2fs")
+
 [node name="CSGBakedMeshInstance3D7" type="MeshInstance3D" parent="." unique_id=1520844165]
 transform = Transform3D(-6.9938206e-09, 0, -0.10399998, 0, 1, 0, 0.15999998, 0, -4.5459836e-09, -32.25, 0, -4.75)
 mesh = SubResource("ArrayMesh_iier5")
@@ -84,8 +96,35 @@ mesh = SubResource("ArrayMesh_iier5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D6/StaticBody3D" unique_id=1655396565]
 shape = SubResource("ConcavePolygonShape3D_bqt4v")
 
+[node name="CSGBakedMeshInstance3D16" type="MeshInstance3D" parent="." unique_id=105270717]
+transform = Transform3D(-4.7732827e-09, 0, -0.0962765, 0, 0.6, 0, 0.10919998, 0, -4.208379e-09, 6.2365007, 2, 12.25)
+mesh = SubResource("ArrayMesh_iier5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D16" unique_id=1995370523]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D16/StaticBody3D" unique_id=1440290446]
+shape = SubResource("ConcavePolygonShape3D_bqt4v")
+
+[node name="CSGBakedMeshInstance3D17" type="MeshInstance3D" parent="." unique_id=2110156628]
+transform = Transform3D(-4.7732827e-09, 0, -0.121867694, 0, 0.39999998, 0, 0.10919998, 0, -5.3270055e-09, 14.75, 3.6303692, 8.25)
+mesh = SubResource("ArrayMesh_iier5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D17" unique_id=460885240]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D17/StaticBody3D" unique_id=1282089770]
+shape = SubResource("ConcavePolygonShape3D_bqt4v")
+
+[node name="CSGBakedMeshInstance3D18" type="MeshInstance3D" parent="." unique_id=1437632480]
+transform = Transform3D(-4.7732827e-09, 0, -0.18112141, 0, 0.8, 0, 0.10919998, 0, -7.917068e-09, 26.75, 4.216423, 8.25)
+mesh = SubResource("ArrayMesh_iier5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D18" unique_id=433087855]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D18/StaticBody3D" unique_id=1556128683]
+shape = SubResource("ConcavePolygonShape3D_bqt4v")
+
 [node name="CSGBakedMeshInstance3D9" type="MeshInstance3D" parent="." unique_id=446825879]
-transform = Transform3D(-6.4692824e-09, 0, -0.19999996, 0, 1, 0, 0.14799993, 0, -8.742276e-09, 15.75, 0, 61.25)
+transform = Transform3D(-6.4692824e-09, 0, -0.19999996, 0, 1, 0, 0.14799993, 0, -8.742276e-09, 15.75, 0, 52.25)
 mesh = SubResource("ArrayMesh_iier5")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D9" unique_id=1404048569]
@@ -94,7 +133,7 @@ mesh = SubResource("ArrayMesh_iier5")
 shape = SubResource("ConcavePolygonShape3D_bqt4v")
 
 [node name="CSGBakedMeshInstance3D11" type="MeshInstance3D" parent="." unique_id=1798809404]
-transform = Transform3D(-6.4692824e-09, 0, -0.29999998, 0, 1, 0, 0.14799993, 0, -1.3113416e-08, -1.25, 0, 61.25)
+transform = Transform3D(-6.4692824e-09, 0, -0.29999998, 0, 1, 0, 0.14799993, 0, -1.3113416e-08, -3.25, 0, 52.25)
 mesh = SubResource("ArrayMesh_iier5")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D11" unique_id=458636429]
@@ -103,7 +142,7 @@ mesh = SubResource("ArrayMesh_iier5")
 shape = SubResource("ConcavePolygonShape3D_bqt4v")
 
 [node name="CSGBakedMeshInstance3D10" type="MeshInstance3D" parent="." unique_id=662549858]
-transform = Transform3D(-1.850215e-08, 0, -0.47431988, 0, 24.182327, 0, 0.4232798, 0, -2.073318e-08, -2.25, 20, 61.25)
+transform = Transform3D(-1.850215e-08, 0, -0.47431988, 0, 24.182327, 0, 0.4232798, 0, -2.073318e-08, -2.25, 20, 52.25)
 mesh = SubResource("ArrayMesh_iier5")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D10" unique_id=2082840406]
@@ -155,3 +194,23 @@ mesh = SubResource("ArrayMesh_4h5us")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="CSGBakedMeshInstance3D13/StaticBody3D" unique_id=656469232]
 shape = SubResource("ConcavePolygonShape3D_qs2fs")
+
+[node name="LavaPool" parent="." unique_id=1524575214 instance=ExtResource("1_bqt4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.199032, 0, -0.89305735)
+
+[node name="LavaPool2" parent="." unique_id=511010442 instance=ExtResource("1_bqt4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.199032, 0.404397, 7.3714614)
+
+[node name="LavaPool4" parent="." unique_id=1138103541 instance=ExtResource("1_bqt4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.554308, 2.160818, 11.371462)
+
+[node name="LavaPool5" parent="." unique_id=212873639 instance=ExtResource("1_bqt4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.732841, 3.7644954, 7.3714614)
+
+[node name="sign" parent="." unique_id=1414722661 instance=ExtResource("2_4h5us")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -8, 0.6654215, 5)
+default_text = "Use 'fireball' to proceed!"
+
+[node name="sign2" parent="." unique_id=107387814 instance=ExtResource("2_4h5us")]
+transform = Transform3D(-0.37074572, 0, -0.9287344, 0, 1, 0, 0.9287344, 0, -0.37074572, 19.457836, 0.6654215, 27.239027)
+default_text = "Play with your skills to reach the green door"
