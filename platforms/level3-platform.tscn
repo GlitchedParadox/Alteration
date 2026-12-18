@@ -369,7 +369,7 @@ mesh = SubResource("ArrayMesh_e2mmo")
 shape = SubResource("ConcavePolygonShape3D_bt3e5")
 
 [node name="CSGBakedMeshInstance3D19" type="MeshInstance3D" parent="." unique_id=1110233318]
-transform = Transform3D(-0.046080984, 0, 3.486496e-16, 0, 0.59999996, 0, 1.9359283e-16, 0, 0.0693916, 21.425766, 4.3567753, -1.4029875)
+transform = Transform3D(-0.07522362, 0, 3.486496e-16, 0, 0.59999996, 0, 3.1602521e-16, 0, 0.0693916, 21.425766, 4.3567753, -1.0616367)
 mesh = SubResource("ArrayMesh_e2mmo")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D19" unique_id=254445220]

@@ -43,7 +43,7 @@ transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -7.6
 jump_velocity = 4.0
 
 [node name="Slyph" parent="." unique_id=1775224610 instance=ExtResource("5_vm7no")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.831148, 6, -0.69710255)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 22.944729, 6, -0.69710255)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1581025500]
 environment = SubResource("Environment_n7ypv")
@@ -66,7 +66,7 @@ transform = Transform3D(0.014673054, 0, 0, 0, 1, 0, 0, 0, 1, -9.582151, 1.111390
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 2, -7)
 
 [node name="green_door" parent="." unique_id=701431895 instance=ExtResource("10_sd18g")]
-transform = Transform3D(-6.4137956e-10, 0, -1, 0, 1, 0, 0.014673054, 0, -4.371139e-08, 20.804256, 5, -2.8204281)
+transform = Transform3D(-6.4137956e-10, 0, -1, 0, 1, 0, 0.014673054, 0, -4.371139e-08, 21.604126, 5, -2.8204281)
 
 [node name="sign" parent="." unique_id=1414722661 instance=ExtResource("11_vm7no")]
 transform = Transform3D(-0.8966442, 0, 0.44275188, 0, 1, 0, -0.44275188, 0, -0.8966442, 2.9918733, 1.9011226, 2.137104)
@@ -75,6 +75,18 @@ default_text = "One of your skill can help yuki"
 [node name="sign2" parent="." unique_id=1890851949 instance=ExtResource("11_vm7no")]
 transform = Transform3D(-0.049942795, 0, 0.9987522, 0, 1, 0, -0.9987522, 0, -0.049942795, 8.635738, 4.81396, 9.412943)
 default_text = "one of your skill can zoom past fast!"
+
+[node name="sign3" parent="." unique_id=620374639 instance=ExtResource("11_vm7no")]
+transform = Transform3D(0.58292514, 0, -0.81252587, 0, 1, 0, 0.81252587, 0, 0.58292514, 13.791965, 4.81396, 25.875807)
+default_text = "try throwing ice at the lava platform"
+
+[node name="sign4" parent="." unique_id=1775140173 instance=ExtResource("11_vm7no")]
+transform = Transform3D(0.58292514, 0, -0.81252587, 0, 1, 0, 0.81252587, 0, 0.58292514, 32.786327, 5.593708, 24.100218)
+default_text = "Hint: swapping causes your previous character to freeze mid air!"
+
+[node name="sign5" parent="." unique_id=711121029 instance=ExtResource("11_vm7no")]
+transform = Transform3D(-0.3034415, 0, 0.95285004, 0, 1, 0, -0.95285004, 0, -0.3034415, 20.451298, 5.593708, 0.5675645)
+default_text = "This is Slyph!"
 
 [connection signal="body_entered" from="blue_door" to="." method="_on_blue_door_body_entered"]
 [connection signal="body_exited" from="blue_door" to="." method="_on_blue_door_body_exited"]
