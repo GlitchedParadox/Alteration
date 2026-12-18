@@ -54,10 +54,9 @@ var freeflying : bool = false
 
 ## E to Interact Script
 
-@onready var interact_ray = $Head/cam_Hephaestus/InteractRay
-@onready var interact_label = $Head/cam_Hephaestus/InteractPrompt
+@onready var interact_ray = $Head/cam_Slyph/InteractRay
+@onready var interact_label = $Head/cam_Slyph/InteractPrompt
 
-@onready var animationplayer = $Head/cam_Hephaestus/Fireguy/AnimationPlayer
 
 ## FIREBALL SCRIPT
 const FIREBALL_SCENE = preload("res://Assets/AbilityAssets/fireball.tscn")

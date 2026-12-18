@@ -62,4 +62,14 @@ func explode() -> void:
 		if key.global_position.distance_to(global_position) <= 2.5 and key.has_method("knock_down"):
 			key.knock_down()
 	
+	var froze_any: bool = false
+	for area in $Area3D.get_overlapping_areas():
+		if area.is_in_group('lava') and area.has_method('freeze_lava'):
+			area.freeze_lava(global_position)
+			froze_any = true
+	
+	if not froze_any:
+		for lava in get_tree().get_nodes_in_group('lava'):
+			if lava.global_position.distance_to(global_position) <=  3.5 and lava.has_method('freeze_lava'):
+				lava.freeze_lava(global_position)
 	queue_free()
