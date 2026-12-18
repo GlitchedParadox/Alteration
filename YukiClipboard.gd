@@ -25,7 +25,7 @@ var is_holding_iceskating: bool = false
 var isactivelyusingicethrow: bool = false
 var isactivelyusingiceskating: bool = false
 
-
+var inventory: Array = []
 
 
 # Automatically ticks down cooldowns & updates energy globally even when swapped!

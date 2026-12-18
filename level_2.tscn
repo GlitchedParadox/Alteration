@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://yqohebtu5v14"]
+
+[ext_resource type="PackedScene" uid="uid://csrhrgivohpom" path="res://characters/hephaestus.tscn" id="1_xdadj"]
+[ext_resource type="PackedScene" uid="uid://ckj7m85ax8duv" path="res://characters/yuki.tscn" id="2_1y8me"]
+[ext_resource type="PackedScene" uid="uid://csma8ueuoiv4i" path="res://characters/slyph.tscn" id="3_n7ypv"]
+
+[node name="Level 2" type="Node3D" unique_id=165165003]
+
+[node name="Hephaestus" parent="." unique_id=1861520168 instance=ExtResource("1_xdadj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.9967394, -0.0099339485, -0.0059984326)
+jump_velocity = 4.0
+
+[node name="yuki" parent="." unique_id=2019371739 instance=ExtResource("2_1y8me")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.318634, 0, 0)
+jump_velocity = 4.0
+
+[node name="Slyph" parent="." unique_id=1775224610 instance=ExtResource("3_n7ypv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.318634, 0, 0)

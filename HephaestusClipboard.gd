@@ -25,6 +25,7 @@ var is_holding_firewall: bool = false
 var isactivelyusingfirewall: bool = false
 var isactivelyusingfireball: bool = false
 
+var inventory: Array = []
 
 # Automatically ticks down cooldowns & updates energy globally even when swapped!
 func _process(delta: float) -> void:
