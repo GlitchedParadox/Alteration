@@ -7,6 +7,7 @@ extends RigidBody3D
 var hasexploded: bool = false
 
 func _ready() -> void:
+	print("IceCube spawned at: ", get_path())
 	$Area3D.body_entered.connect(_onhit)
 	$Area3D.area_entered.connect(_onhit)
 	#launch foward
@@ -30,7 +31,7 @@ func _onhit(other: Node) -> void:
 func explode() -> void:
 	if hasexploded:
 		return
-	print("exploded")
+	print("iceexploded")
 	# 1. Detach ExplosionVFX into the level so it survives when the fireball deletes itself
 	var vfx := $ExplosionVFX
 	hasexploded = true
@@ -54,15 +55,25 @@ func explode() -> void:
 	blastVFX.emitting = true
 	
 	# 4. Puzzle interactions in blast radius
-	
+
 	var froze_any: bool = false
+	
 	for area in $Area3D.get_overlapping_areas():
 		if area.is_in_group('lava') and area.has_method('freeze_lava'):
 			area.freeze_lava(global_position)
 			froze_any = true
+		var parent = area.get_parent()
+		if parent and parent.is_in_group("lava") and parent.has_method("freeze_lava"):
+				parent.freeze_lava(global_position)
+				froze_any = true
+	
+	for body in $Area3D.get_overlapping_bodies():
+		if body.is_in_group("lava") and body.has_method("freeze_lava"):
+			body.freeze_lava(global_position)
+			froze_any = true
 	
 	if not froze_any:
-		for lava in get_tree().get_nodes_in_group('lava'):
-			if lava.global_position.distance_to(global_position) <=  3.5 and lava.has_method('freeze_lava'):
+		for lava in get_tree().get_nodes_in_group("lava"):
+			if lava.global_position.distance_to(global_position) <= 3.5 and lava.has_method("freeze_lava"):
 				lava.freeze_lava(global_position)
-	queue_free()
+			

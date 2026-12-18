@@ -65,12 +65,12 @@ const FIREBALL_SCENE = preload("res://Assets/AbilityAssets/fireball.tscn")
 
 
 func _ready() -> void:
+	add_to_group("Slyph")
+	add_to_group("slyph")
 	if playing_slyph:
 		check_input_mappings()
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
-		add_to_group("Slyph")
-		add_to_group("slyph")
 
 func show_menu() -> void:
 	#menu.show()
