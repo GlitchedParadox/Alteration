@@ -8,7 +8,7 @@ In **Alteration**, you take control of three specially designed, unique characte
 ## Objective
 * **Your Goal:** Get **ALL** of your characters safely into their respective doors without dying.
 * **How to Succeed:** Think strategically, experiment with **6 different abilities**, and figure out how your characters can work together to overcome each challenge.
-* **Watch Out:** If you die, the level restarts—so let's try to do less of that!
+* **Watch Out:** If you die, the level restarts so do less of that!
 
 ## How to Play
 
