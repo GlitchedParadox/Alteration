@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 			
 
 func playerspotted(player:Node3D, delta: float) -> void:
-	print("put logic here")
+	restart()
 
 	
 	
@@ -28,3 +28,7 @@ func _get_clip(player : Node3D) -> Node:
 	if player.is_in_group("yuki"): return YukiClipboard
 	if player.is_in_group("slyph"): return SlyphClipboard
 	return null
+
+func restart() -> void:
+	get_tree().change_scene_to_file("res://levels/level_3.tscn")
+	pass

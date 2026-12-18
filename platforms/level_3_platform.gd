@@ -1,7 +1,7 @@
 extends Node3D
 
 @onready var fire_wall_camera: StaticBody3D = $FireWallCamera
-var ray = fire_wall_camera.get_node("CameraRay")
+@onready var camera_ray: RayCast3D = $CameraRay
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,4 +14,5 @@ func _process(delta: float) -> void:
 
 
 func laser() -> void:
+	camera_ray.playerspotted
 	pass

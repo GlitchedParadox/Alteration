@@ -64,7 +64,6 @@ func freeze_lava(hit_pos:Vector3) -> void:
 	tween.tween_callback(func():
 		is_frozen = false
 		mesh.material_override = null
-
 		col.disabled = true
 		for body in hazard_area.get_overlapping_bodies():
 			onhazardentered(body) 

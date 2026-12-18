@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://csrhrgivohpom" path="res://characters/hephaestus.tscn" id="3_lfnxh"]
 [ext_resource type="PackedScene" uid="uid://ckj7m85ax8duv" path="res://characters/yuki.tscn" id="4_ofchu"]
 [ext_resource type="PackedScene" uid="uid://csma8ueuoiv4i" path="res://characters/slyph.tscn" id="5_jq78i"]
+[ext_resource type="PackedScene" uid="uid://bt8uenqkonphj" path="res://Assets/level design/sign.tscn" id="7_lfnxh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lsnkt"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -30,7 +31,7 @@ script = ExtResource("1_8l0e1")
 [node name="fade_transition" parent="." unique_id=2098714398 instance=ExtResource("2_8l0e1")]
 
 [node name="Hephaestus" parent="." unique_id=1861520168 instance=ExtResource("3_lfnxh")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.19989, 0.99006605, 2.0150578)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.19989, 0.99006605, 7.0150576)
 jump_velocity = 4.0
 
 [node name="yuki" parent="." unique_id=2019371739 instance=ExtResource("4_ofchu")]
@@ -50,3 +51,7 @@ shadow_enabled = true
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=123127751]
 stream = SubResource("AudioStreamMP3_0unm6")
 volume_db = -10.0
+
+[node name="sign" parent="." unique_id=1414722661 instance=ExtResource("7_lfnxh")]
+transform = Transform3D(-0.54599094, 0, -0.8377912, 0, 1, 0, 0.8377912, 0, -0.54599094, 2.3257742, 0.72438645, 9.261854)
+default_text = "Get over here! Maybe a skill would be useful in this situation"
