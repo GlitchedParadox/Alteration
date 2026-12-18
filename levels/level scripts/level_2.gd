@@ -125,7 +125,7 @@ func _process(delta: float) -> void:
 	
 func win() -> void:
 	if Hephaestus_entered and yuki_entered and slyph_entered:
-		get_tree().change_scene_to_file("res://levels/level_3.tscn")
+		get_tree().change_scene_to_file("res://win_screen.tscn")
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	pass
 

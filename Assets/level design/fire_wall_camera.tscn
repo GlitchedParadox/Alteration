@@ -25,7 +25,7 @@ mesh = SubResource("CylinderMesh_51g8e")
 shape = SubResource("ConcavePolygonShape3D_btoec")
 
 [node name="CameraRay" type="RayCast3D" parent="." unique_id=2070027890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.5014415, 0, 0.6285403, -0.21396828)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.98131937, 0, 0.6285403, -0.21396828)
 target_position = Vector3(0, 0, -5)
 collide_with_areas = true
 script = ExtResource("1_n1mbv")

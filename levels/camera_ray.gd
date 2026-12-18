@@ -30,5 +30,5 @@ func _get_clip(player : Node3D) -> Node:
 	return null
 
 func restart() -> void:
-	get_tree().change_scene_to_file("res://levels/level_3.tscn")
+	get_tree().change_scene_to_file("res://levels/level_2.tscn")
 	pass

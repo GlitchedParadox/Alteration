@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://baehf3yh0qqm7" path="res://levels/level scripts/level_2.gd" id="1_ep78u"]
 [ext_resource type="PackedScene" uid="uid://bfan6h4dmvgv4" path="res://fade_transition.tscn" id="2_dfjjl"]
-[ext_resource type="PackedScene" uid="uid://lrr05orm2olq" path="res://platforms/level_2_platform.tscn" id="2_vm7no"]
+[ext_resource type="PackedScene" uid="uid://hcvyepsji5yd" path="res://platforms/level3-platform.tscn" id="2_sd18g"]
 [ext_resource type="PackedScene" uid="uid://csrhrgivohpom" path="res://characters/hephaestus.tscn" id="3_at1ld"]
 [ext_resource type="PackedScene" uid="uid://ckj7m85ax8duv" path="res://characters/yuki.tscn" id="4_sd18g"]
 [ext_resource type="PackedScene" uid="uid://csma8ueuoiv4i" path="res://characters/slyph.tscn" id="5_vm7no"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bto0mg11hbm1y" path="res://Assets/level design/red_door.tscn" id="8_dfjjl"]
 [ext_resource type="PackedScene" uid="uid://cxt570oepq8ve" path="res://Assets/level design/burnable_mat.tscn" id="9_at1ld"]
 [ext_resource type="PackedScene" uid="uid://16ugsscmvd2r" path="res://Assets/level design/green_door.tscn" id="10_sd18g"]
+[ext_resource type="PackedScene" uid="uid://bt8uenqkonphj" path="res://Assets/level design/sign.tscn" id="11_vm7no"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xdadj"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -29,21 +30,20 @@ data = PackedByteArray("//uwBAAEZCQ4xAMPTTB7CyjDYSKqEo2DM0w9b0JZs+Y1h635EqFq1L3/
 [node name="Level 2" type="Node3D" unique_id=165165003]
 script = ExtResource("1_ep78u")
 
-[node name="level2-platform" parent="." unique_id=1132592460 instance=ExtResource("2_vm7no")]
-transform = Transform3D(0.9979929, 0, 0, 0, 0.9979929, 0, 0, 0, 0.9979929, 0, 0, 0)
+[node name="Node3D" parent="." unique_id=1123402478 instance=ExtResource("2_sd18g")]
 
 [node name="fade_transition" parent="." unique_id=2098714398 instance=ExtResource("2_dfjjl")]
 
 [node name="Hephaestus" parent="." unique_id=1861520168 instance=ExtResource("3_at1ld")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.19989, 0.99006605, 7.0150576)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.19989, 2.7808747, 7.0150576)
 jump_velocity = 4.0
 
 [node name="yuki" parent="." unique_id=2019371739 instance=ExtResource("4_sd18g")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.318634, 1, -6)
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -7.681366, 5, 1)
 jump_velocity = 4.0
 
 [node name="Slyph" parent="." unique_id=1775224610 instance=ExtResource("5_vm7no")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.318634, 1, 24)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.831148, 6, -0.69710255)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1581025500]
 environment = SubResource("Environment_n7ypv")
@@ -57,19 +57,24 @@ stream = SubResource("AudioStreamMP3_n7ypv")
 volume_db = -10.0
 
 [node name="blue_door" parent="." unique_id=292755976 instance=ExtResource("7_wcjpl")]
-transform = Transform3D(0.014673054, 0, 0, 0, 1, 0, 0, 0, 1, 28.540033, 4.946182, 9.409565)
+transform = Transform3D(-6.4137956e-10, 0, -1, 0, 1, 0, 0.014673054, 0, -4.371139e-08, 9.540033, 4.946182, 52.409565)
 
 [node name="red_door2" parent="." unique_id=1485662407 instance=ExtResource("8_dfjjl")]
-transform = Transform3D(0.014673054, 0, 0, 0, 1, 0, 0, 0, 1, -33.77035, 1.3871713, -6.3032646)
+transform = Transform3D(0.014673054, 0, 0, 0, 1, 0, 0, 0, 1, -9.582151, 1.1113906, 1.6967354)
 
 [node name="BurnableMAT" parent="." unique_id=1658317937 instance=ExtResource("9_at1ld")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 2, -7)
 
-[node name="BurnableMAT2" parent="." unique_id=179762755 instance=ExtResource("9_at1ld")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.259053, 2, -0.84480405)
-
 [node name="green_door" parent="." unique_id=701431895 instance=ExtResource("10_sd18g")]
-transform = Transform3D(0.014673054, 0, 0, 0, 1, 0, 0, 0, 1, -6.9147706, 1, 55.49218)
+transform = Transform3D(-6.4137956e-10, 0, -1, 0, 1, 0, 0.014673054, 0, -4.371139e-08, 20.804256, 5, -2.8204281)
+
+[node name="sign" parent="." unique_id=1414722661 instance=ExtResource("11_vm7no")]
+transform = Transform3D(-0.8966442, 0, 0.44275188, 0, 1, 0, -0.44275188, 0, -0.8966442, 2.9918733, 1.9011226, 2.137104)
+default_text = "One of your skill can help yuki"
+
+[node name="sign2" parent="." unique_id=1890851949 instance=ExtResource("11_vm7no")]
+transform = Transform3D(-0.049942795, 0, 0.9987522, 0, 1, 0, -0.9987522, 0, -0.049942795, 8.635738, 4.81396, 9.412943)
+default_text = "one of your skill can zoom past fast!"
 
 [connection signal="body_entered" from="blue_door" to="." method="_on_blue_door_body_entered"]
 [connection signal="body_exited" from="blue_door" to="." method="_on_blue_door_body_exited"]
