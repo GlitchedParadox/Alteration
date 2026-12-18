@@ -36,7 +36,7 @@ Each character comes with two unique abilities. Make use of them to solve puzzle
 
 ## Credits
 * **Developed by:** Jayden (jaygoon) & Jored Ballega
-* **Textures:** https://itch.io *(Thank you Screaming Brain Studios for the textures)*
+* **Textures:** [https://itch.io ](https://screamingbrainstudios.itch.io/tiny-texture-pack-2) *(Thank you Screaming Brain Studios for the textures)*
 
 ## Declaration of AI Use
 In accordance with Taiyaki's guidelines, AI tools were used strictly as a supplementary aid:
