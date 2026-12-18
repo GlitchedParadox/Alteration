@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://dvkipyaclsqhg" path="res://levels/InteractTest.gd" id="6_btoec"]
 [ext_resource type="PackedScene" uid="uid://cyymqki6hgr4d" path="res://Assets/level design/lava_pool.tscn" id="7_3sk1a"]
 [ext_resource type="Script" uid="uid://bxvaxawyre5td" path="res://levels/burnable_mat.gd" id="8_l53as"]
-[ext_resource type="Script" uid="uid://be3gafi17ej4x" path="res://levels/camera_ray.gd" id="9_3sk1a"]
+[ext_resource type="PackedScene" uid="uid://ccu6ah47ttvmo" path="res://Assets/level design/fire_wall_camera.tscn" id="9_3sk1a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_btoec"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -540,12 +540,6 @@ albedo_color = Color(0.54635173, 0.38839757, 1.347661e-06, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_erq7q"]
 material = SubResource("StandardMaterial3D_08mmt")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b23pe"]
-albedo_color = Color(0.43194717, 0.00055119337, 0.53193796, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_51g8e"]
-material = SubResource("StandardMaterial3D_b23pe")
-
 [node name="Level 1" type="Node3D" unique_id=927208030]
 script = ExtResource("1_kx6l7")
 
@@ -611,17 +605,5 @@ mesh = SubResource("CylinderMesh_erq7q")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BurnableMAT" unique_id=2070878393]
 shape = SubResource("ConcavePolygonShape3D_btoec")
 
-[node name="FireWallCamera" type="StaticBody3D" parent="." unique_id=1120280890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.051409, 0, 3.5166264)
-
-[node name="Camera" type="MeshInstance3D" parent="FireWallCamera" unique_id=1619596149]
-mesh = SubResource("CylinderMesh_51g8e")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FireWallCamera" unique_id=1246687630]
-shape = SubResource("ConcavePolygonShape3D_btoec")
-
-[node name="CameraRay" type="RayCast3D" parent="FireWallCamera" unique_id=2081612884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6285403, -0.21396828)
-target_position = Vector3(0, 0, -5)
-collide_with_areas = true
-script = ExtResource("9_3sk1a")
+[node name="FireWallCamera" parent="." unique_id=453208986 instance=ExtResource("9_3sk1a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 4)

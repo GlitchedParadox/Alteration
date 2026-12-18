@@ -27,9 +27,9 @@ func _on_quit_pressed() -> void:
 
 func _on_fade_timer_timeout() -> void:
 	if button_type == "play":
-		#get_tree().change_scene_to_file("res://levels/level_3.tscn")
+		get_tree().change_scene_to_file("res://levels/level_3.tscn")
 		#get_tree().change_scene_to_file("res://levels/level_2.tscn")
-		get_tree().change_scene_to_file("res://levels/level_1.tscn")
+		#get_tree().change_scene_to_file("res://levels/level_1.tscn")
 
 	pass # Replace with function body.
 
