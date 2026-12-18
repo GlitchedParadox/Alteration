@@ -31,11 +31,11 @@ script = ExtResource("1_8l0e1")
 [node name="fade_transition" parent="." unique_id=2098714398 instance=ExtResource("2_8l0e1")]
 
 [node name="Hephaestus" parent="." unique_id=1861520168 instance=ExtResource("3_lfnxh")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.19989, 0.99006605, 7.0150576)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.19989, 0.99006605, 6.1886053)
 jump_velocity = 4.0
 
 [node name="yuki" parent="." unique_id=2019371739 instance=ExtResource("4_ofchu")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.318634, 1, -6)
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -9.927504, 4.069373, 1.2367382)
 jump_velocity = 4.0
 
 [node name="Slyph" parent="." unique_id=1775224610 instance=ExtResource("5_jq78i")]
@@ -53,5 +53,5 @@ stream = SubResource("AudioStreamMP3_0unm6")
 volume_db = -10.0
 
 [node name="sign" parent="." unique_id=1414722661 instance=ExtResource("7_lfnxh")]
-transform = Transform3D(-0.54599094, 0, -0.8377912, 0, 1, 0, 0.8377912, 0, -0.54599094, 2.3257742, 0.72438645, 9.261854)
+transform = Transform3D(-0.54599094, 0, -0.8377912, 0, 1, 0, 0.8377912, 0, -0.54599094, 2.3257742, 3.688327, 2.857841)
 default_text = "Get over here! Maybe a skill would be useful in this situation"

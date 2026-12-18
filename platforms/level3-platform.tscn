@@ -27,10 +27,10 @@ data = PackedVector3Array(-32.5, -0.5, 20.5, -32.5, -0.5, -20.5, -32.5, 0.5, -20
 script = ExtResource("1_u5jg0")
 
 [node name="FireWallCamera" parent="." unique_id=453208986 instance=ExtResource("1_bxes8")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 1, 5)
+transform = Transform3D(-1, 0, -2.6226832e-07, 0, 1, 0, 2.6226832e-07, 0, -1, -4, 4, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=607520596]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, -3)
 mesh = SubResource("BoxMesh_hwi3f")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=2036727888]
@@ -40,7 +40,7 @@ transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_gw2tm")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1877461656]
-transform = Transform3D(19.999998, 0, 0, 0, -4.371139e-08, -20, 0, 0.99999994, -8.742277e-07, -3, 0, 4)
+transform = Transform3D(19.999998, 0, 0, 0, -4.371139e-08, -20, 0, 0.99999994, -8.742277e-07, -3, -2, 4)
 mesh = SubResource("BoxMesh_hwi3f")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=71789031]
@@ -50,7 +50,7 @@ transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_gw2tm")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=161424949]
-transform = Transform3D(25.999996, 0, 0, 0, -4.371139e-08, -20, 0, 0.99999994, -8.742277e-07, 3, 0, -4)
+transform = Transform3D(25.999996, 0, 0, 0, -4.371139e-08, -20, 0, 0.99999994, -8.742277e-07, 0, -2, -1)
 mesh = SubResource("BoxMesh_hwi3f")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D4" unique_id=1178385314]
@@ -81,11 +81,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.372509, 1.4923134, 3.369208
 [node name="BurnableMAT3" parent="." unique_id=1464259949 instance=ExtResource("3_e2mmo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.917257, 1.4923134, 4.5951815)
 
-[node name="CSGBakedMeshInstance3D16" type="MeshInstance3D" parent="." unique_id=1538397355]
-transform = Transform3D(-1.2488072e-09, 0, -0.05992334, 0, 0.6, 0, 0.028569378, 0, -2.619332e-09, 1.2365007, 1.3567755, 2.7285275)
+[node name="CSGBakedMeshInstance3D17" type="MeshInstance3D" parent="." unique_id=597622289]
+transform = Transform3D(-4.2709223e-09, 0, -0.6951107, 0, 0.6, 0, 0.09770732, 0, -3.038425e-08, 1.2365007, 3.3567753, 0.72852755)
 mesh = SubResource("ArrayMesh_e2mmo")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D16" unique_id=1437111757]
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D17" unique_id=2136500418]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D16/StaticBody3D" unique_id=1204022975]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D17/StaticBody3D" unique_id=594762231]
 shape = SubResource("ConcavePolygonShape3D_bt3e5")
