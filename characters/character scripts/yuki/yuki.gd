@@ -55,9 +55,9 @@ var freeflying : bool = false
 @onready var interact_label = $Head/cam_yuki/InteractPrompt
 
 func _ready() -> void:
+	add_to_group("yuki")
+	add_to_group("Yuki")
 	if playing_yuki:
-		add_to_group("yuki")
-		add_to_group("Yuki")
 		check_input_mappings()
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x

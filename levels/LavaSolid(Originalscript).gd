@@ -2,6 +2,7 @@ extends StaticBody3D
 
 @onready var mesh = $LavaMesh
 @onready var hazard_area = $HazardArea3D
+@onready var col = $CollisionShape3D
 
 @onready var ice_patch_size: Vector3 = Vector3(2.8,0.25,2.8)
 @onready var is_frozen:bool = false
@@ -9,24 +10,35 @@ extends StaticBody3D
 @onready var freeze_duration:float = 7
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	col.disabled = true
 	add_to_group("lava")
 	hazard_area.body_entered.connect(onhazardentered)
+	
 	pass # Replace with function body.
 
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func onhazardentered(body:Node3D) -> void:
-	if is_frozen:
+	print("DETECTED: ", body.name)
+	print("triggered hazard")
+	if is_frozen == true:
 		return
-	if body.is_in_group('hephaestus') or body.is_in_group('yuki') or body.is_in_group('slyph'):
-		get_tree().call_deferred('reload_current_scene')
-	pass
-	
+	else:
+		print("not frozen")
+		print(body)
+		if body.is_in_group('hephaestus') or body.is_in_group('yuki') or body.is_in_group('slyph'):
+			print("touching!")
+			get_tree().call_deferred('reload_current_scene')
+		pass
+
+
+
 func freeze_lava(hit_pos:Vector3) -> void:
 	if is_frozen:
 		return
 	is_frozen = true
+	col.disabled = false
 	
 	#New Colors(Icey)
 	var mat:= StandardMaterial3D.new()
@@ -52,6 +64,10 @@ func freeze_lava(hit_pos:Vector3) -> void:
 	tween.tween_callback(func():
 		is_frozen = false
 		mesh.material_override = null
+<<<<<<< HEAD
+=======
+		col.disabled = true
+>>>>>>> eb1a747 (fixed lava not doing damage + random ice cube is gone now)
 		for body in hazard_area.get_overlapping_bodies():
 			onhazardentered(body) 
 	)

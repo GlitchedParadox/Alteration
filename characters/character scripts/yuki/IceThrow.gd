@@ -50,7 +50,7 @@ func _process(_delta: float) -> void:
 
 
 func _onanimation_finished(anim_name: StringName) -> void:
-	if anim_name == "FireSnapLMB":		animator.play("RestAction", 0.25)
+	if anim_name == "IceThrow":		animator.play("RestAction", 0.25)
 
 func spawniceprojectile() ->void:
 	var fb = IceCube.instantiate()

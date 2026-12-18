@@ -66,9 +66,9 @@ const FIREBALL_SCENE = preload("res://Assets/AbilityAssets/fireball.tscn")
 
 
 func _ready() -> void:
+	add_to_group("hephaestus")
+	add_to_group("Hephaestus")
 	if playing_hephaestus:
-		add_to_group("hephaestus")
-		add_to_group("Hephaestus")
 		check_input_mappings()
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
