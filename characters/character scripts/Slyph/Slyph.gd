@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var playing_slyph: bool = true
+var playing_slyph: bool = false
 
 ## Can we move around?
 @export var can_move : bool = true
@@ -54,8 +54,8 @@ var freeflying : bool = false
 
 ## E to Interact Script
 
-@onready var interact_ray = $Head/cam_Slyph/InteractRay
-@onready var interact_label = $Head/cam_Slyph/InteractPrompt
+@onready var interact_ray = $Head/cam_slyph/InteractRay
+@onready var interact_label = $Head/cam_slyph/InteractPrompt
 
 
 ## FIREBALL SCRIPT
@@ -71,7 +71,7 @@ func _ready() -> void:
 		look_rotation.x = head.rotation.x
 
 func show_menu() -> void:
-	menu.show()
+	#menu.show()
 	pass
 
 func _input(event: InputEvent) -> void:

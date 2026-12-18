@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://csma8ueuoiv4i"]
 
-[ext_resource type="Script" uid="uid://clt1qkb670gd6" path="res://characters/character scripts/yuki/yuki.gd" id="1_6mmg0"]
+[ext_resource type="Script" uid="uid://de87ef33u320s" path="res://characters/character scripts/Slyph/Slyph.gd" id="1_ltu8w"]
 [ext_resource type="Texture2D" uid="uid://dmpx1u7bhk2he" path="res://Assets/Slyph_Material Base Color.png" id="2_6mmg0"]
 [ext_resource type="Script" uid="uid://wyc40i3c5mca" path="res://characters/SlyphMenu.gd" id="3_ltu8w"]
 [ext_resource type="FontFile" uid="uid://cuva6d68i7e6y" path="res://Assets/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-Bold.ttf" id="3_pbi0n"]
@@ -831,8 +831,7 @@ viewport_path = NodePath("Head/cam_slyph/Crosshair/SubViewport")
 
 [node name="Slyph" type="CharacterBody3D" unique_id=1775224610]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
-script = ExtResource("1_6mmg0")
-jump_velocity = 4.0
+script = ExtResource("1_ltu8w")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1246659148]
 transform = Transform3D(0.9861203, 0, 0, 0, 0.9861203, 0, 0, 0, 0.9861203, -4.7683716e-05, 1, -0.00094264746)
@@ -1191,6 +1190,7 @@ libraries/ = SubResource("AnimationLibrary_k8s7q")
 
 [node name="Menu" type="Sprite3D" parent="Head/cam_slyph" unique_id=1068616243]
 transform = Transform3D(0.0810061, 0, 0.058634568, 0, 0.1, 0, -0.058634568, 0, 0.0810061, -1.2380339, -0.016560555, -2.4749517)
+visible = false
 no_depth_test = true
 texture = SubResource("ViewportTexture_abobj")
 script = ExtResource("3_ltu8w")

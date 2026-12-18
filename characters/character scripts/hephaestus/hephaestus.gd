@@ -72,7 +72,8 @@ func _ready() -> void:
 		look_rotation.x = head.rotation.x
 
 func show_menu() -> void:
-	menu.show()
+	get_tree().change_scene_to_file("res://level_2.tscn")
+	#menu.show()
 	pass
 
 func _input(event: InputEvent) -> void:

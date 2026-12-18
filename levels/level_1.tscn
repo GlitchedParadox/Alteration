@@ -608,3 +608,5 @@ shape = SubResource("ConcavePolygonShape3D_btoec")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LavaPool/HazardArea3D" unique_id=1145238934]
 shape = SubResource("ConcavePolygonShape3D_btoec")
+
+[connection signal="body_entered" from="LavaPool/HazardArea3D" to="LavaPool" method="_on_hazard_area_3d_body_entered"]

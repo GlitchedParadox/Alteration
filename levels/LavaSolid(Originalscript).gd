@@ -52,7 +52,16 @@ func freeze_lava(hit_pos:Vector3) -> void:
 	tween.tween_callback(func():
 		is_frozen = false
 		mesh.material_override = null
-		for body in hazard_area.geto_overlapping_bodies():
+		for body in hazard_area.get_overlapping_bodies():
 			onhazardentered(body) 
 	)
 			
+
+
+func _on_hazard_area_3d_body_entered(body: Node3D) -> void:
+	if body.name == "yuki":
+		restart()
+	pass # Replace with function body.
+	
+func restart() -> void:
+		get_tree().change_scene_to_file("res://levels/level_1.tscn")
