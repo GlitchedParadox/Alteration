@@ -1,0 +1,313 @@
+[gd_scene format=3 uid="uid://c175d4ui01ho6"]
+
+[ext_resource type="Script" uid="uid://5hrjlhue68pw" path="res://platforms/level_1_platform.gd" id="1_0qnxk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kdnxs"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_txtq1"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0qnxk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0qnxk"]
+albedo_color = Color(0.5923184, 0.13097823, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8y1ch"]
+albedo_color = Color(0, 0.5176471, 0.627451, 1)
+
+[sub_resource type="Animation" id="Animation_0qnxk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -1.5707964)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5.4024916, 4.286021, 3.2509117)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../bridge2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5.4024916, 4.286021, -3.3576694)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../bridge2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_a4fac"]
+resource_name = "blue_bridge_down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../bridge2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.4024916, 4.286021, -3.3576694), Vector3(0.40249157, 0.28602123, -3.3576694)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../bridge2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -1.5707964), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_q8o82"]
+resource_name = "blue_bridge_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../bridge2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.40249157, 0.28602123, -3.3576694), Vector3(5.4024916, 4.286021, -3.3576694)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../bridge2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_8y1ch"]
+resource_name = "red_bridge_down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -1.5707964), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.4024916, 4.286021, 3.2509117), Vector3(0.40249157, 0.28602123, 3.2509117)]
+}
+
+[sub_resource type="Animation" id="Animation_ioqgw"]
+resource_name = "red_bridge_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.40249157, 0.28602123, 3.2509117), Vector3(5.4024916, 4.286021, 3.2509117)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -1.5707964)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a4fac"]
+_data = {
+&"RESET": SubResource("Animation_0qnxk"),
+&"blue_bridge_down": SubResource("Animation_a4fac"),
+&"blue_bridge_up": SubResource("Animation_q8o82"),
+&"red_bridge_down": SubResource("Animation_8y1ch"),
+&"red_bridge_up": SubResource("Animation_ioqgw")
+}
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_devh1"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j8qoe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejkht"]
+albedo_color = Color(0, 0.5167068, 0.627846, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ioqgw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4fac"]
+albedo_color = Color(0.5921569, 0.12941177, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hwi3f"]
+size = Vector3(0.23632813, 3, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j8qoe"]
+albedo_color = Color(0.5921569, 0.12941177, 0, 0.43529412)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_0qnxk"]
+data = PackedVector3Array(-0.1182, 1.5, 1, 0.1182, 1.5, 1, -0.1182, -1.5, 1, 0.1182, 1.5, 1, 0.1182, -1.5, 1, -0.1182, -1.5, 1, 0.1182, 1.5, -1, -0.1182, 1.5, -1, 0.1182, -1.5, -1, -0.1182, 1.5, -1, -0.1182, -1.5, -1, 0.1182, -1.5, -1, 0.1182, 1.5, 1, 0.1182, 1.5, -1, 0.1182, -1.5, 1, 0.1182, 1.5, -1, 0.1182, -1.5, -1, 0.1182, -1.5, 1, -0.1182, 1.5, -1, -0.1182, 1.5, 1, -0.1182, -1.5, -1, -0.1182, 1.5, 1, -0.1182, -1.5, 1, -0.1182, -1.5, -1, 0.1182, 1.5, 1, -0.1182, 1.5, 1, 0.1182, 1.5, -1, -0.1182, 1.5, 1, -0.1182, 1.5, -1, 0.1182, 1.5, -1, -0.1182, -1.5, 1, 0.1182, -1.5, 1, -0.1182, -1.5, -1, 0.1182, -1.5, 1, 0.1182, -1.5, -1, -0.1182, -1.5, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8y1ch"]
+data = PackedVector3Array(-0.23609999, 1.9036, 1.2688, 0.23609999, 1.9036, 1.2688, -0.23609999, -1.9036, 1.2688, 0.23609999, 1.9036, 1.2688, 0.23609999, -1.9036, 1.2688, -0.23609999, -1.9036, 1.2688, 0.23609999, 1.9036, -1.2688, -0.23609999, 1.9036, -1.2688, 0.23609999, -1.9036, -1.2688, -0.23609999, 1.9036, -1.2688, -0.23609999, -1.9036, -1.2688, 0.23609999, -1.9036, -1.2688, 0.23609999, 1.9036, 1.2688, 0.23609999, 1.9036, -1.2688, 0.23609999, -1.9036, 1.2688, 0.23609999, 1.9036, -1.2688, 0.23609999, -1.9036, -1.2688, 0.23609999, -1.9036, 1.2688, -0.23609999, 1.9036, -1.2688, -0.23609999, 1.9036, 1.2688, -0.23609999, -1.9036, -1.2688, -0.23609999, 1.9036, 1.2688, -0.23609999, -1.9036, 1.2688, -0.23609999, -1.9036, -1.2688, 0.23609999, 1.9036, 1.2688, -0.23609999, 1.9036, 1.2688, 0.23609999, 1.9036, -1.2688, -0.23609999, 1.9036, 1.2688, -0.23609999, 1.9036, -1.2688, 0.23609999, 1.9036, -1.2688, -0.23609999, -1.9036, 1.2688, 0.23609999, -1.9036, 1.2688, -0.23609999, -1.9036, -1.2688, 0.23609999, -1.9036, 1.2688, 0.23609999, -1.9036, -1.2688, -0.23609999, -1.9036, -1.2688)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ejkht"]
+size = Vector3(0.47229004, 3.807129, 2.5375977)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_walj8"]
+albedo_color = Color(0, 0.5176471, 0.627451, 1)
+
+[node name="Level1-plat" type="Node3D" unique_id=2083457920]
+script = ExtResource("1_0qnxk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1527648562]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 9.556088, 0, 0)
+mesh = SubResource("BoxMesh_kdnxs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1088248917]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=913159103]
+shape = SubResource("ConcavePolygonShape3D_txtq1")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1156604094]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, -8.597508, 0, 0)
+mesh = SubResource("BoxMesh_kdnxs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=1065781293]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1979848977]
+shape = SubResource("ConcavePolygonShape3D_txtq1")
+
+[node name="bridge" type="MeshInstance3D" parent="." unique_id=1839163220]
+transform = Transform3D(-4.371139e-07, 1, 0, -10, -4.371139e-08, 0, 0, 0, 1.9999999, 5.4024916, 4.286021, 3.2509117)
+mesh = SubResource("BoxMesh_0qnxk")
+surface_material_override/0 = SubResource("StandardMaterial3D_0qnxk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bridge" unique_id=38937631]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bridge/StaticBody3D" unique_id=190690582]
+shape = SubResource("ConcavePolygonShape3D_txtq1")
+
+[node name="bridge2" type="MeshInstance3D" parent="." unique_id=1966327681]
+transform = Transform3D(-4.371139e-07, 1, 0, -10, -4.371139e-08, 0, 0, 0, 1.9999999, 5.4024916, 4.286021, -3.3576694)
+mesh = SubResource("BoxMesh_0qnxk")
+surface_material_override/0 = SubResource("StandardMaterial3D_8y1ch")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bridge2" unique_id=1015059026]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bridge2/StaticBody3D" unique_id=520441593]
+shape = SubResource("ConcavePolygonShape3D_txtq1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1511674157]
+root_node = NodePath("../bridge")
+libraries/ = SubResource("AnimationLibrary_a4fac")
+
+[node name="blue_pressure_plate" type="Area3D" parent="." unique_id=1895046513]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 11.183027, 0.6240668, 2.7963629)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="blue_pressure_plate" unique_id=84750706]
+shape = SubResource("ConcavePolygonShape3D_devh1")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="blue_pressure_plate" unique_id=1952376469]
+mesh = SubResource("BoxMesh_j8qoe")
+surface_material_override/0 = SubResource("StandardMaterial3D_ejkht")
+
+[node name="red_pressure_plate" type="Area3D" parent="." unique_id=1744992831]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 11.183027, 0.6240668, -2.7176104)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="red_pressure_plate" unique_id=1942206624]
+shape = SubResource("ConcavePolygonShape3D_devh1")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="red_pressure_plate" unique_id=276638548]
+mesh = SubResource("BoxMesh_ioqgw")
+surface_material_override/0 = SubResource("StandardMaterial3D_a4fac")
+
+[node name="red_door" type="Area3D" parent="." unique_id=494740637]
+transform = Transform3D(-0.022482395, 0, 0, 0, 1, 0, 0, 0, 1, 14.236134, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="red_door" unique_id=368137080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.618164, 2, 0.5)
+mesh = SubResource("BoxMesh_hwi3f")
+surface_material_override/0 = SubResource("StandardMaterial3D_j8qoe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="red_door" unique_id=1156595441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.618164, 2, 0.5)
+shape = SubResource("ConcavePolygonShape3D_0qnxk")
+
+[node name="blue_door" type="Area3D" parent="." unique_id=733019450]
+transform = Transform3D(0.014673054, 0, 0, 0, 1, 0, 0, 0, 1, -12.836557, 0.8871732, 0.95660067)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="blue_door" unique_id=2100432675]
+transform = Transform3D(71.732025, 0, 0, 0, 1, 0, 0, 0, 1, 37.584045, 1.4035645, -0.7687988)
+shape = SubResource("ConcavePolygonShape3D_8y1ch")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="blue_door" unique_id=863626440]
+transform = Transform3D(71.732025, 0, 0, 0, 1, 0, 0, 0, 1, 37.584045, 1.4035645, -0.7687988)
+mesh = SubResource("BoxMesh_ejkht")
+surface_material_override/0 = SubResource("StandardMaterial3D_walj8")
+
+[connection signal="body_entered" from="blue_pressure_plate" to="." method="_on_blue_pressure_plate_body_entered"]
+[connection signal="body_exited" from="blue_pressure_plate" to="." method="_on_blue_pressure_plate_body_exited"]
+[connection signal="body_entered" from="red_pressure_plate" to="." method="_on_red_pressure_plate_body_entered"]
+[connection signal="body_exited" from="red_pressure_plate" to="." method="_on_red_pressure_plate_body_exited"]
+[connection signal="body_entered" from="red_door" to="." method="_on_red_door_body_entered"]
+[connection signal="body_exited" from="red_door" to="." method="_on_red_door_body_exited"]
+[connection signal="body_entered" from="blue_door" to="." method="_on_blue_door_body_entered"]
+[connection signal="body_exited" from="blue_door" to="." method="_on_blue_door_body_exited"]

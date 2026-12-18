@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bo2n4om62eewd"]
+
+[ext_resource type="Script" uid="uid://dx6y54qabkf57" path="res://Assets/AbilityAssets/ice_cube.gd" id="1_3want"]
+
+[sub_resource type="Gradient" id="Gradient_3want"]
+offsets = PackedFloat32Array(0, 0.4950495, 1)
+colors = PackedColorArray(0.30658418, 0.51019365, 1, 1, 1, 1, 1, 1, 0.6856004, 0.78198695, 0.9999996, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_btoec"]
+gradient = SubResource("Gradient_3want")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_japya"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gwceb"]
+gradient = SubResource("Gradient_japya")
+fill_from = Vector2(0, 0.012121212)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnkx8"]
+albedo_texture = SubResource("GradientTexture2D_btoec")
+roughness_texture = SubResource("GradientTexture2D_gwceb")
+
+[sub_resource type="BoxMesh" id="BoxMesh_l53as"]
+material = SubResource("StandardMaterial3D_rnkx8")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3sk1a"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_08mmt"]
+radius = 0.15
+height = 0.3
+
+[sub_resource type="Gradient" id="Gradient_5ot28"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.010169491, 0.5762712, 1)
+colors = PackedColorArray(0.15294118, 0.7254902, 0.96862745, 1, 0.26159266, 0.31169114, 1, 1, 0.15294118, 0.7254902, 0.96862745, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_japya"]
+gradient = SubResource("Gradient_5ot28")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aerfg"]
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture1D_japya")
+uv2_scale = Vector3(3, 3, 3)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nmsli"]
+lifetime_randomness = 0.35
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 0.5, 1)
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 5.0
+angular_velocity_min = 0.9999839
+angular_velocity_max = 0.9999839
+orbit_velocity_min = 1.0000001
+orbit_velocity_max = 1.0000001
+radial_velocity_min = 0.99997765
+radial_velocity_max = 0.99997765
+gravity = Vector3(0, 0.3, 0)
+color = Color(0.27752772, 0.27752772, 0.27752772, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3want"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_betor"]
+material = SubResource("StandardMaterial3D_3want")
+size = Vector2(0.1, 0.1)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=2102857554]
+max_contacts_reported = 4
+script = ExtResource("1_3want")
+speed = null
+turn_speed = null
+straight_time = null
+tap_lifetime = null
+forwardspeed = null
+upwardboost = null
+heavygravity = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=706552192]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+mesh = SubResource("BoxMesh_l53as")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2049354679]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_3sk1a")
+
+[node name="ExplosionVFX" type="Node3D" parent="." unique_id=795704164]
+visible = false
+
+[node name="BlastSphere" type="MeshInstance3D" parent="ExplosionVFX" unique_id=158265430]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+transparency = 0.3
+mesh = SubResource("SphereMesh_08mmt")
+surface_material_override/0 = SubResource("StandardMaterial3D_aerfg")
+
+[node name="BlastVFX" type="GPUParticles3D" parent="ExplosionVFX" unique_id=2094073919]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 1.0
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_nmsli")
+draw_pass_1 = SubResource("QuadMesh_betor")

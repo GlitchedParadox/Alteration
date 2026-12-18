@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c2u8x2ddf1ady"]
+
+[ext_resource type="Script" uid="uid://d1581ob54xdq2" path="res://Assets/AbilityAssets/firewall.gd" id="1_brrb3"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gwceb"]
+data = PackedVector3Array(-0.015, 2.5, 0.25, 0.015, 2.5, 0.25, -0.015, -2.5, 0.25, 0.015, 2.5, 0.25, 0.015, -2.5, 0.25, -0.015, -2.5, 0.25, 0.015, 2.5, -0.25, -0.015, 2.5, -0.25, 0.015, -2.5, -0.25, -0.015, 2.5, -0.25, -0.015, -2.5, -0.25, 0.015, -2.5, -0.25, 0.015, 2.5, 0.25, 0.015, 2.5, -0.25, 0.015, -2.5, 0.25, 0.015, 2.5, -0.25, 0.015, -2.5, -0.25, 0.015, -2.5, 0.25, -0.015, 2.5, -0.25, -0.015, 2.5, 0.25, -0.015, -2.5, -0.25, -0.015, 2.5, 0.25, -0.015, -2.5, 0.25, -0.015, -2.5, -0.25, 0.015, 2.5, 0.25, -0.015, 2.5, 0.25, 0.015, 2.5, -0.25, -0.015, 2.5, 0.25, -0.015, 2.5, -0.25, 0.015, 2.5, -0.25, -0.015, -2.5, 0.25, 0.015, -2.5, 0.25, -0.015, -2.5, -0.25, 0.015, -2.5, 0.25, 0.015, -2.5, -0.25, -0.015, -2.5, -0.25)
+
+[sub_resource type="Gradient" id="Gradient_btoec"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.8631528, 0.6640138, 0, 1, 0.88235295, 0.34901962, 0, 1, 0.69803923, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l53as"]
+gradient = SubResource("Gradient_btoec")
+fill_from = Vector2(0.97183096, 0.52112675)
+fill_to = Vector2(0.14084508, 0.5070422)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_btoec"]
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_l53as")
+
+[sub_resource type="BoxMesh" id="BoxMesh_erq7q"]
+material = SubResource("StandardMaterial3D_btoec")
+size = Vector3(0.03, 5, 0.5)
+
+[node name="Area3D" type="Area3D" unique_id=499652195]
+script = ExtResource("1_brrb3")
+speed = null
+turn_speed = null
+clonetime = null
+straight_time = null
+tap_lifetime = null
+fade_duration = null
+linger_time = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1961656104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.002, 0)
+shape = SubResource("ConcavePolygonShape3D_gwceb")
+
+[node name="FireWallMESH" type="MeshInstance3D" parent="." unique_id=2096631707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.002, 0)
+mesh = SubResource("BoxMesh_erq7q")
