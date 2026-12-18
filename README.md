@@ -1,9 +1,9 @@
-# Alteration
+[# Alteration
 
 > **A puzzle game where teamwork is the key to survival!**
 
 ## About the Game
-In **Alteration**, you take control of three specially designed, unique characters, each equipped with their own special abilities. Help each character work their way into their door—if everyone makes it to the door, everyone lives. Every character plays an important role, and sometimes getting through a puzzle takes more than just one perspective!
+In **Alteration**, you take control of three specially designed, unique characters, each equipped with their own special abilities. Help each character work their way into their door,if everyone makes it to the door, everyone wins. Every character plays an important role, and sometimes getting through a puzzle takes more than just one perspective!
 
 ## Objective
 * **Your Goal:** Get **ALL** of your characters safely into their respective doors without dying.
@@ -43,3 +43,4 @@ In accordance with Taiyaki's guidelines, AI tools were used strictly as a supple
 * **Tools Used:** GPT-6.3, Gemini 4 Hydrogen
 * **Scope of Use:** Code Debugging, Math Implementation, quick queries
 * **Original Work:** All core algorithms, system architecture, art and models (unless otherwise stated), and final implementations were designed and written by the author(s).
+](https://screamingbrainstudios.itch.io/tiny-texture-pack-2)
