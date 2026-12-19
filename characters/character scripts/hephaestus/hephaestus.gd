@@ -73,10 +73,10 @@ func _ready() -> void:
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
 
-#func show_menu() -> void:
-	#get_tree().change_scene_to_file("res://levels/level_2.tscn")
+func show_menu() -> void:
+	get_tree().change_scene_to_file("res://level_2.tscn")
 	#menu.show()
-	#pass
+	pass
 
 func _input(event: InputEvent) -> void:
 	
