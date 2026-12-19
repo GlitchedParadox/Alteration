@@ -19,6 +19,7 @@ script = ExtResource("1_0ngsp")
 mesh = SubResource("CylinderMesh_2ii1h")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1760326111]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_btoec")
 
 [node name="HazardArea3D" type="Area3D" parent="." unique_id=535553910]

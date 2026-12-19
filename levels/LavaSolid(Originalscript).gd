@@ -1,33 +1,39 @@
 extends StaticBody3D
 
+
 @onready var mesh = $LavaMesh
 @onready var hazard_area = $HazardArea3D
 @onready var col = $CollisionShape3D
 
 @onready var ice_patch_size: Vector3 = Vector3(2.8,0.25,2.8)
 @onready var is_frozen:bool = false
+var is_hephaestus_standing: bool = false
 
 @onready var freeze_duration:float = 7
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	col.disabled = true
+	col.disabled = false
 	add_to_group("lava")
 	hazard_area.body_entered.connect(onhazardentered)
 	
 	pass # Replace with function body.
 
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func onhazardentered(body:Node3D) -> void:
 	print("DETECTED: ", body.name)
 	print("triggered hazard")
+	
+	if body.is_in_group("hephaestus"):
+		is_hephaestus_standing = true
+		return
 	if is_frozen == true:
 		return
 	else:
 		print("not frozen")
 		print(body)
-		if body.is_in_group('hephaestus') or body.is_in_group('yuki') or body.is_in_group('slyph'):
+		#body.is_in_group('hephaestus') or
+		if  body.is_in_group('yuki') or body.is_in_group('slyph'):
 			print("touching!")
 			get_tree().call_deferred('reload_current_scene')
 		pass
@@ -39,6 +45,11 @@ func freeze_lava(hit_pos:Vector3) -> void:
 		return
 	is_frozen = true
 	col.disabled = false
+	#
+#func hephaestus_standing() -> void:
+	#if is_hephaestus_standing:
+		#col.disabled = false
+
 	
 	#New Colors(Icey)
 	var mat:= StandardMaterial3D.new()
@@ -72,8 +83,8 @@ func freeze_lava(hit_pos:Vector3) -> void:
 
 
 func _on_hazard_area_3d_body_entered(body: Node3D) -> void:
-	if body.name == "yuki":
-		restart()
+	if body.name == "Hephaestus":
+		is_hephaestus_standing = true
 	pass # Replace with function body.
 	
 func restart() -> void:

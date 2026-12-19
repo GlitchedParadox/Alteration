@@ -43,7 +43,7 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("changing_pov"):
 		if selected_camera == cam_hephaestus:
 			cam_yuki.make_current()
-			HephaestusHands.visible = false
+			HephaestusHands.visible = true
 			HephaestusMenu.visible = false
 			YukiHands.visible = true
 			YukiMenu.visible = true
@@ -54,7 +54,7 @@ func _physics_process(_delta: float) -> void:
 		elif selected_camera == cam_yuki:
 			HephaestusHands.visible = true
 			HephaestusMenu.visible = true
-			YukiHands.visible = false
+			YukiHands.visible = true
 			YukiMenu.visible = false
 			cam_hephaestus.make_current()
 			hephaestus.playing_hephaestus = true

@@ -5,11 +5,15 @@ extends Node3D
 #door signals
 var Hephaestus_entered: bool = false
 var yuki_entered: bool = false
-
+var current_scene = "res://levels/level_1.tscn"
+var level2_playing = false
+var level1_playing = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
+	current_scene = "res://levels/level_1.tscn"
+	level2_playing = false
+	level1_playing = true
 	pass # Replace with function body.
 
 

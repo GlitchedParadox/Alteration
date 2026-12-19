@@ -1,11 +1,18 @@
 extends RayCast3D
 
+@onready var level_2: Node3D = $"../.."
+@onready var level_1_plat: Node3D = $"../.."
+var scene:String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("im alive im real")
 	collide_with_areas = true
 	collide_with_bodies = true
+	if level_1_plat.level1_playing:
+		scene = level_1_plat.current_scene
+	if level_2.level2_playing:
+		scene = level_1_plat.current_scene
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -30,5 +37,6 @@ func _get_clip(player : Node3D) -> Node:
 	return null
 
 func restart() -> void:
-	get_tree().change_scene_to_file("res://levels/level_2.tscn")
+	
+	get_tree().change_scene_to_file(scene)
 	pass
