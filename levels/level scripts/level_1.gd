@@ -30,7 +30,7 @@ var TransitionOffsetTween: Tween
 
 
 func _ready() -> void:
-	$fade_transition/AnimationPlayer.play("fade_out")
+	$fade_transition/fade.play("fade_out")
 	selected_camera = cam_hephaestus
 	cam_hephaestus.make_current()
 	hephaestus.playing_hephaestus = true

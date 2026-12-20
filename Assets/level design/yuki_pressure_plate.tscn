@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dld3m78nutbnl"]
+
+[ext_resource type="PackedScene" uid="uid://dvetpvghxshf" path="res://Assets/level design/jay's pressure plates/YukiPressurePlate.glb" id="1_wyrep"]
+
+[node name="YukiPressurePlate" unique_id=426064371 instance=ExtResource("1_wyrep")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1103598821) index="0" unique_id=140273451]
+bones/0/position = Vector3(-7.4446255e-24, -0.43262684, 9.313226e-10)

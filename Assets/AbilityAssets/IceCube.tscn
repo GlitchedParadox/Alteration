@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bo2n4om62eewd"]
 
 [ext_resource type="Script" uid="uid://dx6y54qabkf57" path="res://Assets/AbilityAssets/ice_cube.gd" id="1_3want"]
+[ext_resource type="AudioStream" uid="uid://cyf3favv77vgu" path="res://sounds/sfx/ice-throw.mp3" id="2_mp88g"]
+[ext_resource type="AudioStream" uid="uid://ogwemdwax1yb" path="res://sounds/sfx/throw-swoosh.mp3" id="3_japya"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3sk1a"]
 points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
@@ -106,3 +108,9 @@ draw_pass_1 = SubResource("QuadMesh_betor")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=242726994]
 transform = Transform3D(0.0055555557, 0, 0, 0, 0.0055555557, 0, 0, 0, 0.0055555557, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_3sk1a")
+
+[node name="ice-throw" type="AudioStreamPlayer" parent="." unique_id=1296088599]
+stream = ExtResource("2_mp88g")
+
+[node name="swoosh-throw" type="AudioStreamPlayer" parent="." unique_id=166619685]
+stream = ExtResource("3_japya")

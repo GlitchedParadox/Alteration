@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://de7q61dor3nbv"]
+
+[ext_resource type="PackedScene" uid="uid://bx4m2yybha363" path="res://Assets/level design/jay's pressure plates/HephPressurePlate.glb" id="1_24fgb"]
+
+[node name="HephPressurePlate" unique_id=1903731426 instance=ExtResource("1_24fgb")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1291045107) index="0" unique_id=277927641]
+bones/0/position = Vector3(-7.4446255e-24, -0.43262684, 9.313226e-10)

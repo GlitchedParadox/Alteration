@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var playing_hephaestus: bool = true
+var playing_hephaestus: bool = false
 
 ## Can we move around?
 @export var can_move : bool = true
@@ -59,10 +59,12 @@ var freeflying : bool = false
 
 @onready var animationplayer = $Head/cam_Hephaestus/Fireguy/AnimationPlayer
 
-## FIREBALL SCRIPT
-const FIREBALL_SCENE = preload("res://Assets/AbilityAssets/fireball.tscn")
+## view bobbing settings
+@export var bob_freq: float = 2.0  # How fast the camera bobs
+@export var bob_amp: float = 0.08  # How far up/down and side-to-side it moves
+var t_bob: float = 0.0
 
-
+@onready var camera = $Head/cam_Hephaestus
 
 
 func _ready() -> void:
@@ -73,10 +75,10 @@ func _ready() -> void:
 		look_rotation.y = rotation.y
 		look_rotation.x = head.rotation.x
 
-func show_menu() -> void:
-	get_tree().change_scene_to_file("res://level_2.tscn")
+#func show_menu() -> void:
+	#get_tree().change_scene_to_file("res://levels/level_2.tscn")
 	#menu.show()
-	pass
+	#pass
 
 func _input(event: InputEvent) -> void:
 	
@@ -146,6 +148,16 @@ func _physics_process(delta: float) -> void:
 		
 		# Use velocity to actually move
 		move_and_slide()
+		t_bob += delta * velocity.length() * float(is_on_floor())
+		camera.transform.origin = _headbob(t_bob)
+
+func _headbob(time: float) -> Vector3:
+	var pos := Vector3.ZERO
+	# Vertical bobbing (full sine wave)
+	pos.y = sin(time * bob_freq) * bob_amp
+	# Horizontal sway (half frequency creates a natural figure-eight motion)
+	pos.x = cos(time * bob_freq / 2.0) * bob_amp
+	return pos
 
 
 

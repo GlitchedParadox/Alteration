@@ -9,7 +9,12 @@ var controller_cam: Camera3D
 var is_guided: bool = true
 var age: float = 0.0
 
+#sfx
+@onready var fireball: AudioStreamPlayer = $fireball
+@onready var burn: AudioStreamPlayer = $burn
+
 func _ready() -> void:
+	fireball.play()
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
 
@@ -26,6 +31,7 @@ func _physics_process(delta: float) -> void:
 	# If the player quick-tapped LMB (unguided), fly straight until tap_lifetime expires
 	if not is_guided and age >= tap_lifetime:
 		explode()
+		
 		return
 	
 	global_position += -global_basis.z * speed * delta
@@ -34,17 +40,22 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("hephaestus"):
 		return
 	explode()
+	
 
 func _on_area_entered(area: Area3D) -> void:
 	if area.is_in_group("fire_switch") and area.has_method("activate"):
 		area.activate()
 		explode()
+		
 
 func explode() -> void:
+	
 	# 1. Detach ExplosionVFX into the level so it survives when the fireball deletes itself
 	var vfx := $ExplosionVFX
 	vfx.reparent(get_tree().current_scene)
 	vfx.visible = true
+	burn.play()
+	
 	
 	
 	# 3. Expand & fade out BlastSphere + BlastLight smoothly, then delete vfx
@@ -63,6 +74,7 @@ func explode() -> void:
 	for node in get_tree().get_nodes_in_group("meltable"):
 		if node.global_position.distance_to(global_position) <= 2.5:
 			node.queue_free()
+			
 	
 	for key in get_tree().get_nodes_in_group("hanging_key"):
 		if key.global_position.distance_to(global_position) <= 2.5 and key.has_method("knock_down"):

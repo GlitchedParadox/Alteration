@@ -5,14 +5,18 @@ extends Node
 @onready var camera: Camera3D = $"../Head/cam_slyph"
 @onready var animator: AnimationPlayer = $"../Head/cam_slyph/Slyph/AnimationPlayer"
 
-@export var dashspeed : float = 24.0
+@export var dashspeed : float = 65.0
 @export var dashbursttime:float = 0.16
 
 var dashTimer: float= 0.0
 var dashdir: Vector3 = Vector3.ZERO
 
+#sfx
+@onready var dash: AudioStreamPlayer = $Dash
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	animator.play("rest")
 	pass 
 
@@ -28,6 +32,7 @@ func _physics_process(delta: float) -> void:
 			SlyphClipboard.HasProcdash = true
 			dashTimer = dashbursttime
 			animator.play("DashAnim")
+			dash.play()
 			
 			var foward:= -camera.global_basis.z
 			foward.y = 0.0

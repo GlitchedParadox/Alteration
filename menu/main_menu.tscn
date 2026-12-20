@@ -271,7 +271,6 @@ render_target_update_mode = 4
 transform = Transform3D(0.8660252, -0.2481084, 0.43409967, 0, 0.86819875, 0.49621645, -0.50000036, -0.42973596, 0.751882, 9.095782, 11.254344, 17.025755)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1442684938]
-visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(29.72, 16.96)
@@ -293,6 +292,7 @@ offset_bottom = 626.0
 texture_normal = ExtResource("2_glbon")
 
 [node name="options" type="TextureButton" parent="." unique_id=1162050093]
+visible = false
 offset_left = 140.0
 offset_top = 295.0
 offset_right = 416.0

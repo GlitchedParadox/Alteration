@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cic87se6wrk5v"]
+
+[ext_resource type="Texture2D" uid="uid://by0cgtxlnpwdw" path="res://opening ahhh.png" id="1_eobsv"]
+[ext_resource type="Script" uid="uid://buc1erdldt31k" path="res://opening_creds.gd" id="1_ev14e"]
+[ext_resource type="PackedScene" uid="uid://bfan6h4dmvgv4" path="res://fade_transition.tscn" id="2_ev14e"]
+
+[node name="opening_creds" type="Node3D" unique_id=652343945]
+script = ExtResource("1_ev14e")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1546808485]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=978640880]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="TextureButton" type="TextureButton" parent="SubViewportContainer/SubViewport" unique_id=1821738914]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_eobsv")
+
+[node name="fade_transition" parent="." unique_id=2098714398 instance=ExtResource("2_ev14e")]
+
+[node name="Fade_Timer" type="Timer" parent="fade_transition" unique_id=240768253]
+wait_time = 3.0
+
+[node name="Timer" type="Timer" parent="fade_transition" unique_id=1658474064]
+
+[connection signal="timeout" from="fade_transition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

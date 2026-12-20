@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://mccs66se1kov"]
+
+[node name="GlobalClipboard" type="Node2D" unique_id=1968221317]
+visible = false

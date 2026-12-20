@@ -11,6 +11,11 @@ var is_hephaestus_standing: bool = false
 
 @onready var freeze_duration:float = 7
 # Called when the node enters the scene tree for the first time.
+
+#sfx
+@onready var lava: AudioStreamPlayer = $lava
+
+
 func _ready() -> void:
 	col.disabled = false
 	add_to_group("lava")
@@ -21,6 +26,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func onhazardentered(body:Node3D) -> void:
+	lava.play()
 	print("DETECTED: ", body.name)
 	print("triggered hazard")
 	
@@ -88,4 +94,5 @@ func _on_hazard_area_3d_body_entered(body: Node3D) -> void:
 	pass # Replace with function body.
 	
 func restart() -> void:
-		get_tree().change_scene_to_file("res://levels/level_1.tscn")
+	
+	GlobalClipboard.restart()

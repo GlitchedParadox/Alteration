@@ -1,13 +1,35 @@
 [gd_scene format=3 uid="uid://blt4afmr0biex"]
 
+[ext_resource type="Script" uid="uid://d3hbwtxfaclp6" path="res://main.gd" id="1_272bh"]
 [ext_resource type="PackedScene" uid="uid://b5i7juskhcr0d" path="res://levels/level_1.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cic87se6wrk5v" path="res://opening_creds.tscn" id="2_5vw27"]
 [ext_resource type="PackedScene" uid="uid://1q3s3165ltkv" path="res://menu/menu.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://c0mcvgeg4hoag" path="res://menu/main_menu.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cjqkikcvkkig5" path="res://deathchecker.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bfan6h4dmvgv4" path="res://fade_transition.tscn" id="6_272bh"]
 
 [node name="Main" type="Node3D" unique_id=739211192]
+script = ExtResource("1_272bh")
 
 [node name="Level 1" parent="." unique_id=927208030 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.437922, 0)
 
 [node name="menu" parent="." unique_id=1623411085 instance=ExtResource("3_1bvp3")]
 
 [node name="main_menu" parent="." unique_id=257863179 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.437922, 0)
+
+[node name="opening_creds" parent="." unique_id=652343945 instance=ExtResource("2_5vw27")]
+
+[node name="fade_transition2" parent="." unique_id=2098714398 instance=ExtResource("6_272bh")]
+
+[node name="Fade_Timer" type="Timer" parent="fade_transition2" unique_id=401824265]
+wait_time = 5.0
+
+[node name="Timer2" type="Timer" parent="." unique_id=1436450450]
+process_callback = 0
+
+[node name="Deathchecker" type="Node" parent="." unique_id=1494154376]
+script = ExtResource("4_1bvp3")
+
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

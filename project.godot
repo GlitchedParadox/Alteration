@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Alteration"
+config/name="Alteration Main"
 run/main_scene="uid://blt4afmr0biex"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -21,6 +21,7 @@ Global="*uid://djengdyhvum3g"
 HephaestusClipboard="*uid://7xvakqjvp6pa"
 YukiClipboard="*uid://cebrdiur37bja"
 SlyphClipboard="*uid://d2taarqa7a8ys"
+GlobalClipboard="*uid://5dd1wgo3nbnu"
 
 [display]
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c2u8x2ddf1ady"]
 
 [ext_resource type="Script" uid="uid://d1581ob54xdq2" path="res://Assets/AbilityAssets/firewall.gd" id="1_brrb3"]
+[ext_resource type="AudioStream" uid="uid://dxj4tqgltjkws" path="res://sounds/sfx/firewall.mp3" id="2_fuyjf"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gwceb"]
 data = PackedVector3Array(-0.015, 2.5, 0.25, 0.015, 2.5, 0.25, -0.015, -2.5, 0.25, 0.015, 2.5, 0.25, 0.015, -2.5, 0.25, -0.015, -2.5, 0.25, 0.015, 2.5, -0.25, -0.015, 2.5, -0.25, 0.015, -2.5, -0.25, -0.015, 2.5, -0.25, -0.015, -2.5, -0.25, 0.015, -2.5, -0.25, 0.015, 2.5, 0.25, 0.015, 2.5, -0.25, 0.015, -2.5, 0.25, 0.015, 2.5, -0.25, 0.015, -2.5, -0.25, 0.015, -2.5, 0.25, -0.015, 2.5, -0.25, -0.015, 2.5, 0.25, -0.015, -2.5, -0.25, -0.015, 2.5, 0.25, -0.015, -2.5, 0.25, -0.015, -2.5, -0.25, 0.015, 2.5, 0.25, -0.015, 2.5, 0.25, 0.015, 2.5, -0.25, -0.015, 2.5, 0.25, -0.015, 2.5, -0.25, 0.015, 2.5, -0.25, -0.015, -2.5, 0.25, 0.015, -2.5, 0.25, -0.015, -2.5, -0.25, 0.015, -2.5, 0.25, 0.015, -2.5, -0.25, -0.015, -2.5, -0.25)
@@ -32,3 +33,6 @@ shape = SubResource("ConcavePolygonShape3D_gwceb")
 [node name="FireWallMESH" type="MeshInstance3D" parent="." unique_id=2096631707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.002, 0)
 mesh = SubResource("BoxMesh_erq7q")
+
+[node name="firewall" type="AudioStreamPlayer" parent="." unique_id=416959652]
+stream = ExtResource("2_fuyjf")

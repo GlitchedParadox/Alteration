@@ -5,6 +5,7 @@ extends Node3D
 @onready var yuki: CharacterBody3D = $yuki
 @onready var slyph: CharacterBody3D = $Slyph
 
+
 #Hephaestus
 @onready var cam_hephaestus: Camera3D = hephaestus.get_node("Head/cam_Hephaestus")
 @onready var HephaestusMenu: Sprite3D = hephaestus.get_node("Head/cam_Hephaestus/Menu")
@@ -28,6 +29,7 @@ var selected_camera: Camera3D
 
 var base_pos: Vector3
 #@onready var arm_mesh: MeshInstance3D = $cam_transition/arm_hephaestus/Skeleton3D/Cube
+@onready var fade_transition: ColorRect = $fade_transition
 
 
 var TransitionTween: Tween
@@ -36,14 +38,12 @@ var TransitionOffsetTween: Tween
 
 
 func _ready() -> void:
-<<<<<<< HEAD
 	print("Hephaestus: ", hephaestus)
 	print("Yuki: ", yuki)
 	print("Slyph: ", slyph)
 	
-=======
->>>>>>> 1a46c5a (dfgnkmldfghrnokgblzf level2 in the making)
-	$fade_transition/AnimationPlayer.play("fade_out")
+
+	fade_transition.fade.play("fade_out")
 	selected_camera = cam_hephaestus
 	cam_hephaestus.make_current()
 	hephaestus.playing_hephaestus = true
@@ -99,21 +99,17 @@ func _physics_process(_delta: float) -> void:
 func _on_hazard_area_3d_body_entered(body: Node3D) -> void:
 	if body.name == "yuki":
 		restart()
-<<<<<<< HEAD
 		
 
 
 
 #SIGNALS  
 
-=======
->>>>>>> 1a46c5a (dfgnkmldfghrnokgblzf level2 in the making)
 
 
 func restart() -> void:
 	get_tree().change_scene_to_file("res://levels/level_2.tscn")
 	pass # Replace with function body.
-<<<<<<< HEAD
 
 
 
@@ -167,5 +163,3 @@ func _on_green_door_body_entered(body: Node3D) -> void:
 func _on_green_door_body_exited(body: Node3D) -> void:
 	if body.name == "slyph":
 		slyph_entered = false
-=======
->>>>>>> 1a46c5a (dfgnkmldfghrnokgblzf level2 in the making)

@@ -1,5 +1,7 @@
 extends Node3D
 
+@onready var hephaestus: CharacterBody3D = $Hephaestus
+
 var button_type = null
 var is_playing: bool = false
 
@@ -13,7 +15,7 @@ func _on_play_pressed() -> void:
 	Global.is_playing = true
 	$fade_transition.show()
 	$fade_transition/Fade_Timer.start()
-	$fade_transition/AnimationPlayer.play("fade_in")
+	#hephaestus.playing_hephaestus = false
 
 	
 
@@ -30,6 +32,7 @@ func _on_fade_timer_timeout() -> void:
 		#get_tree().change_scene_to_file("res://levels/level_3.tscn")
 		#get_tree().change_scene_to_file("res://levels/level_2.tscn")
 		get_tree().change_scene_to_file("res://levels/level_1.tscn")
+		#get_tree().change_scene_to_file("res://levels/test_level.tscn") #--disable later
 
 	pass # Replace with function body.
 

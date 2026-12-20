@@ -7,6 +7,9 @@ extends Node
 
 #HandFireball(fake for visuals)
 
+#sfx
+@onready var skating: AudioStreamPlayer = $skating
+
 var active_ic: Area3D = null
 
 # Called when the node enters the scene tree for the first time.
@@ -25,12 +28,14 @@ func _process(delta: float) -> void:
 		if YukiClipboard.IceSkating_cd <= 0.0 and YukiClipboard.energy >= 35.0:
 			YukiClipboard.isactivelyusingiceskating = true
 			animator.play("IceHold", 0.2)
+			skating.play()
 	
 	if YukiClipboard.isactivelyusingiceskating:
 		if Input.is_action_pressed("Ability2") and YukiClipboard.energy > 0.0:
 			camera.fov = lerp(camera.fov,60.0,10.0 * delta)
 		else:
 			stopiceskating()
+			skating.stop()
 	else:
 		camera.fov = lerp(camera.fov,75.0,10.0 * delta)
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccu6ah47ttvmo"]
 
 [ext_resource type="Script" uid="uid://be3gafi17ej4x" path="res://levels/camera_ray.gd" id="1_n1mbv"]
+[ext_resource type="AudioStream" uid="uid://cihbh0o2klndp" path="res://sounds/sfx/lazer.mp3" id="2_lhjnj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b23pe"]
 albedo_color = Color(0.43194717, 0.00055119337, 0.53193796, 1)
@@ -34,3 +35,6 @@ script = ExtResource("1_n1mbv")
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.63340336, -0.5075779)
 mesh = SubResource("BoxMesh_hwi3f")
 surface_material_override/0 = SubResource("StandardMaterial3D_kdnxs")
+
+[node name="lazer" type="AudioStreamPlayer" parent="." unique_id=682567798]
+stream = ExtResource("2_lhjnj")

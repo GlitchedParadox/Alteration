@@ -10,9 +10,12 @@ extends Node
 
 var updrafttimer: float= 0.0
 
+#sfx
+@onready var updraft: AudioStreamPlayer = $updraft
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	animator.play("rest")
 	pass 
 
@@ -29,6 +32,7 @@ func _physics_process(delta: float) -> void:
 			player.velocity.y = updraftforce
 			updrafttimer = updraftbursttime
 			animator.play("UpdraftAnim")
+			updraft.play()
 			
 			get_tree().create_timer(0.25).timeout.connect(func():
 				if is_instance_valid(self):

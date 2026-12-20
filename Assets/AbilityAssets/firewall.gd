@@ -19,7 +19,10 @@ var age: float = 0.0
 var distance_travelled: float = 0.0
 var is_decaying: bool = false
 
+@onready var firewall: AudioStreamPlayer = $firewall
+
 func _ready() -> void:
+	firewall.play()
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
 

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bbj6rdhk4xmod"]
+
+[ext_resource type="PackedScene" uid="uid://boum2mjocja5y" path="res://Assets/level design/BlastDoorsblend.glb" id="1_ih8bs"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ih8bs"]
+data = PackedVector3Array(0.3664, 3.635, -2.1209, -0.3664, 3.635, 2.1209, -0.3664, 3.635, -2.1209, 0.3664, 3.635, -2.1209, 0.3664, 3.635, 2.1209, -0.3664, 3.635, 2.1209, 0.3664, -3.635, 2.1209, -0.3664, 3.635, 2.1209, 0.3664, 3.635, 2.1209, 0.3664, -3.635, 2.1209, -0.3664, -3.635, 2.1209, -0.3664, 3.635, 2.1209, -0.3664, -3.635, 2.1209, -0.3664, 3.635, -2.1209, -0.3664, 3.635, 2.1209, -0.3664, -3.635, 2.1209, -0.3664, -3.635, -2.1209, -0.3664, 3.635, -2.1209, -0.3664, -3.635, -2.1209, 0.3664, -3.635, 2.1209, 0.3664, -3.635, -2.1209, -0.3664, -3.635, -2.1209, -0.3664, -3.635, 2.1209, 0.3664, -3.635, 2.1209, 0.3664, -3.635, -2.1209, 0.3664, 3.635, 2.1209, 0.3664, 3.635, -2.1209, 0.3664, -3.635, -2.1209, 0.3664, -3.635, 2.1209, 0.3664, 3.635, 2.1209, -0.3664, -3.635, -2.1209, 0.3664, 3.635, -2.1209, -0.3664, 3.635, -2.1209, -0.3664, -3.635, -2.1209, 0.3664, -3.635, -2.1209, 0.3664, 3.635, -2.1209)
+
+[node name="BlastDoorsblend" unique_id=895340866 instance=ExtResource("1_ih8bs")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(2001518251) index="0" unique_id=802776274]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=312561168]
+shape = SubResource("ConcavePolygonShape3D_ih8bs")

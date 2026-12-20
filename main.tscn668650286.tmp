@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://blt4afmr0biex"]
+
+[ext_resource type="Script" uid="uid://d3hbwtxfaclp6" path="res://main.gd" id="1_272bh"]
+[ext_resource type="PackedScene" uid="uid://b5i7juskhcr0d" path="res://levels/level_1.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cic87se6wrk5v" path="res://opening_creds.tscn" id="2_5vw27"]
+[ext_resource type="PackedScene" uid="uid://1q3s3165ltkv" path="res://menu/menu.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c0mcvgeg4hoag" path="res://menu/main_menu.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cjqkikcvkkig5" path="res://deathchecker.gd" id="4_1bvp3"]
+
+[sub_resource type="Animation" id="Animation_7mycd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_272bh"]
+resource_name = "black_off"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.73333335, 2.8666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5vw27"]
+resource_name = "black_on"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.5, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5vw27"]
+_data = {
+&"RESET": SubResource("Animation_7mycd"),
+&"black_off": SubResource("Animation_272bh"),
+&"black_on": SubResource("Animation_5vw27")
+}
+
+[node name="Main" type="Node3D" unique_id=739211192]
+script = ExtResource("1_272bh")
+
+[node name="Level 1" parent="." unique_id=927208030 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.437922, 0)
+
+[node name="menu" parent="." unique_id=1623411085 instance=ExtResource("3_1bvp3")]
+
+[node name="main_menu" parent="." unique_id=257863179 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.437922, 0)
+visible = false
+
+[node name="opening_creds" parent="." unique_id=652343945 instance=ExtResource("2_5vw27")]
+
+[node name="black" type="ColorRect" parent="." unique_id=1720000685]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(30.12, 17.625341)
+color = Color(0, 0, 0, 1)
+
+[node name="black" type="AnimationPlayer" parent="black" unique_id=1175352666]
+libraries/ = SubResource("AnimationLibrary_5vw27")
+
+[node name="Deathchecker" type="Node" parent="." unique_id=1494154376]
+script = ExtResource("4_1bvp3")
+
+[connection signal="animation_finished" from="black/black" to="." method="_on_black_animation_finished"]

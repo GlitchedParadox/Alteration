@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bnf33v2t6c85v"]
 
 [ext_resource type="Script" uid="uid://cxbjg6pr7p3jg" path="res://Assets/AbilityAssets/fireball.gd" id="1_josle"]
+[ext_resource type="AudioStream" uid="uid://coflw3ya2om8r" path="res://sounds/sfx/fireball.mp3" id="2_g801a"]
+[ext_resource type="AudioStream" uid="uid://3s53k56ey5ln" path="res://sounds/sfx/burnmat.mp3" id="3_nkivp"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_erq7q"]
 radius = 0.07
@@ -103,3 +105,9 @@ omni_range = 0.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExplosionVFX/ExplosiveArea" unique_id=33615302]
 shape = SubResource("ConcavePolygonShape3D_nkivp")
+
+[node name="fireball" type="AudioStreamPlayer" parent="." unique_id=1048587207]
+stream = ExtResource("2_g801a")
+
+[node name="burn" type="AudioStreamPlayer" parent="." unique_id=427934284]
+stream = ExtResource("3_nkivp")

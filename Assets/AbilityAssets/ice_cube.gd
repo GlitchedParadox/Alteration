@@ -6,7 +6,12 @@ extends RigidBody3D
 
 var hasexploded: bool = false
 
+#sfx
+@onready var ice_throw: AudioStreamPlayer = $"ice-throw"
+@onready var swoosh_throw: AudioStreamPlayer = $"swoosh-throw"
+
 func _ready() -> void:
+	
 	print("IceCube spawned at: ", get_path())
 	$Area3D.body_entered.connect(_onhit)
 	$Area3D.area_entered.connect(_onhit)
@@ -20,6 +25,7 @@ func _on_body_entered(body: Node3D) -> void:
 	explode()
 
 func launch(cam: Camera3D) -> void:
+	swoosh_throw.play()
 	linear_velocity = (-cam.global_basis.z * forwardspeed) + (Vector3.UP * upwardboost)
 	angular_velocity = Vector3(randf_range(-6.0,6.0),randf_range(-6.0,6.0),randf_range(-6.0,6.0),)
 
@@ -32,6 +38,7 @@ func explode() -> void:
 	if hasexploded:
 		return
 	print("iceexploded")
+	ice_throw.play()
 	# 1. Detach ExplosionVFX into the level so it survives when the fireball deletes itself
 	var vfx := $ExplosionVFX
 	hasexploded = true

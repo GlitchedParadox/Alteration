@@ -54,6 +54,13 @@ var freeflying : bool = false
 @onready var interact_ray = $Head/cam_yuki/InteractRay
 @onready var interact_label = $Head/cam_yuki/InteractPrompt
 
+## View bobbing settings
+@export var bob_freq: float = 2.0  # How fast the camera bobs
+@export var bob_amp: float = 0.08  # How far up/down and side-to-side it moves
+var t_bob: float = 0.0
+
+@onready var camera = $Head/cam_yuki
+
 func _ready() -> void:
 	add_to_group("yuki")
 	add_to_group("Yuki")
@@ -136,7 +143,15 @@ func _physics_process(delta: float) -> void:
 		
 		# Use velocity to actually move
 		move_and_slide()
+		
+		t_bob += delta * velocity.length() * float(is_on_floor())
+		camera.transform.origin = _headbob(t_bob)
 
+func _headbob(time: float) -> Vector3:
+	var pos := Vector3.ZERO
+	pos.y = sin(time * bob_freq) * bob_amp
+	pos.x = cos(time * bob_freq / 2.0) * bob_amp
+	return pos
 
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
