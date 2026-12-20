@@ -53,7 +53,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1
 jump_velocity = 4.0
 
 [node name="yuki" parent="." unique_id=2019371739 instance=ExtResource("4_sd18g")]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 11.981691, 7.5901575, 27.532219)
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -7.519111, 6.145193, 0.5067625)
 jump_velocity = 4.0
 
 [node name="Slyph" parent="." unique_id=1775224610 instance=ExtResource("5_vm7no")]

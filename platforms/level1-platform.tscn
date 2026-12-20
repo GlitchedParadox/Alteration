@@ -739,7 +739,7 @@ mesh = SubResource("BoxMesh_ejkht")
 surface_material_override/0 = SubResource("StandardMaterial3D_walj8")
 
 [node name="BurnableMAT4" parent="." unique_id=1882593038 instance=ExtResource("2_8y1ch")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 8.230093, 1.4469938, 2.820099)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 8.230093, 3.0137343, 2.820099)
 
 [node name="LavaPool" parent="." unique_id=1524575214 instance=ExtResource("3_ioqgw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 0)

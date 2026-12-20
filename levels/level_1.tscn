@@ -541,11 +541,11 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5578723, 0)
 
 [node name="Hephaestus" parent="." unique_id=1861520168 instance=ExtResource("2_kx6l7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7127333, -0.0099339485, 10.916088)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.41465, -0.0099339485, 9.542163)
 jump_velocity = 4.0
 
 [node name="yuki" parent="." unique_id=2019371739 instance=ExtResource("3_n46q3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.658512, 2.3841858e-07, 9.00608)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.875824, 2.3841858e-07, 8.252193)
 jump_velocity = 4.0
 
 [node name="cam_transition" type="Camera3D" parent="." unique_id=937866863]

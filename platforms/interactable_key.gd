@@ -41,9 +41,9 @@ func _ready() -> void:
 ##ONE WAY GATE
 @onready var hasbeenactivated:bool = false
 
-@onready var gate_player: AnimationPlayer = $"../AnimationPlayer"
-@onready var level_1_plat: Node3D = $".."
-@onready var level_2: Node3D = $".."
+@onready var gate_player: AnimationPlayer = $"../../AnimationPlayer"
+@onready var level_1_plat: Node3D = $"../.."
+@onready var level_2: Node3D = $"../.."
 
 # Called when the node enters the scene tree for the first time.
 
