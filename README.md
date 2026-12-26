@@ -60,8 +60,8 @@
 * **All Textures:** [https://itch.io ](https://screamingbrainstudios.itch.io/tiny-texture-pack-2) *(Thank you Screaming Brain Studios for the textures , their textures are tuff)*
 
 ## Declaration of AI Use
-In accordance with Taiyaki's guidelines, AI tools were used strictly as a supplementary aid:
+In accordance with Taiyaki's guidelines, AI tools were used strictly as a tool for debugging/math implentation rather than for most of the project.:
 * **Tools Used:** GPT-6.3, Gemini 4 Hydrogen
 * **Scope of Use:** Code Debugging, Math Implementation, quick queries
-* **Original Work:** All core algorithms, system architecture, art and models (unless otherwise stated such as textures), and final implementations were designed and written by the author(s).
+* **Original Work:** All core code , art and models (unless otherwise stated such as textures), and final implementations were designed and written by the author(s).
 ](https://screamingbrainstudios.itch.io/tiny-texture-pack-2)
