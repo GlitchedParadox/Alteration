@@ -31,22 +31,31 @@
 ##Yuki
 -------------
 ###Ice Throw
+
 ####Creates a throwable ice cube , able to freeze lava/magmar (THROW AS FAST AS YOU CAN!!!)
+
 ###Ice Skater
+
 ####This ability is a momentum-based ability where the user generates momentum inorder to propel herself foward.this abiltity is faster than dash however requires alot of skill to control, also ends with a slight slide, replicating ice skating
 -------------
 ##Slyph
 -------------
 ###Dash
+
 ####Uses wind to propel herself foward.
+
 ###Updraft
+
 ####Uses wind to propel herself upwards.
 
 #Game Stages
-#Stage 1 (Facility) - Simple level which lets you figure out interactions such as swapping and throwing (slighty ragebait)
-#Stage 1 (hell? < best way to describe it. >) - Level which introcuces Slyph into the mix.(slighty ragebait)
+
+-------------
+##Stage 1 (Facility) - Simple level which lets you figure out interactions such as swapping and throwing (slighty ragebait)
+##Stage 1 (hell? < best way to describe it. >) - Level which introcuces Slyph into the mix.(slighty ragebait)
 
 ## Credits
+
 * **Developed by:** Jayden Tham (jaygoon/Thirdenormouskid) & Jored Ballega (Aka. Redox)
 * **All Textures:** [https://itch.io ](https://screamingbrainstudios.itch.io/tiny-texture-pack-2) *(Thank you Screaming Brain Studios for the textures , their textures are tuff)*
 
