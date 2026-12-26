@@ -50,9 +50,9 @@
 
 # Game Stages
 
--------------
 ## Stage 1 (Facility) - Simple level which lets you figure out interactions such as swapping and throwing (slighty ragebait)
-## Stage 1 (hell? < best way to describe it. >) - Level which introcuces Slyph into the mix.(slighty ragebait)
+
+## Stage 2 (hell? < best way to describe it. >) - Level which introcuces Slyph into the mix.(slighty ragebait)
 
 ## Credits
 
