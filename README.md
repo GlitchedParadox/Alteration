@@ -67,7 +67,7 @@ In accordance with Taiyaki's guidelines, AI tools were used strictly as a tool f
 ](https://screamingbrainstudios.itch.io/tiny-texture-pack-2)
 
 
-## Showcase of Interactions (Gameplay)
+## Showcase of Interactions (Gameplay) * ** sry for lag
 
 https://github.com/user-attachments/assets/ed6aef8f-2bf3-4dbe-ab83-6aede35ca9ab
 
