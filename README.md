@@ -65,3 +65,15 @@ In accordance with Taiyaki's guidelines, AI tools were used strictly as a tool f
 * **Scope of Use:** Code Debugging, Math Implementation, quick queries
 * **Original Work:** All core code , art and models (unless otherwise stated such as textures), and final implementations were designed and written by the author(s).
 ](https://screamingbrainstudios.itch.io/tiny-texture-pack-2)
+
+
+##Mapstuff
+
+https://github.com/user-attachments/assets/b3775b78-3d1d-4bdc-b01d-b0065615a992
+
+
+##Showcase of Interactions
+
+https://github.com/user-attachments/assets/ed6aef8f-2bf3-4dbe-ab83-6aede35ca9ab
+
+
