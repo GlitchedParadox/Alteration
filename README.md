@@ -6,7 +6,10 @@
 
 #### get each character to their respective colored door based on how their designed(common sense cmon) forget to mention if one of ur characters die, you gotta restart the entire level so please do less of that🙏
 
-# Controls + how to play
+# Controls + how to play 
+
+[!NOTE]
+web build may expereience temporary lag
 
 * **W** - move foward
 * **S** - move backwards
