@@ -58,13 +58,12 @@
 
 * **Developed by:** Jayden Tham (jaygoon/Thirdenormouskid) & Jored Ballega (Aka. Redox)
 * **Almost All Textures(Excluding Crates,Doors,Pressureplates Levers,Meshes):** [Tiny Texture Pack V2](https://screamingbrainstudios.itch.io/tiny-texture-pack-2) *(Thank you Screaming Brain Studios for the textures , their textures are tuff)*
-* **Music And Sound made by Redox, most meshes and textures made by jaygoon
 
 ## Declaration of AI Use
 In accordance with Taiyaki's guidelines, AI tools were used strictly as a tool for debugging/math implentation rather than for most of the project.:
 * **Tools Used:** GPT-6.3, Gemini 4 Hydrogen
 * **Scope of Use:** Code Debugging, Math Implementation, quick queries
-* **Original Work:** All core code , art and models (unless otherwise stated such as textures), and final implementations were designed and written by the author(s).
+* **Original Work:** All core code , art , sound and models (unless otherwise stated such as textures), and final implementations were designed and written by the author(s).
 
 
 ## Showcase of Interactions (Gameplay) 
