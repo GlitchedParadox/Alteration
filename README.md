@@ -17,7 +17,7 @@
 * **2(the button)** - Ability Two (Some abiltiies are HELD)
 
 * **R** - swap between characters
-
+* **E** - E to interact
 
 # Characters and their Abiltiies
 
